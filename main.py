@@ -441,6 +441,16 @@ def build_datasets(config: dict, graph: object):
     normalizer["release_std"] = release_std
     normalizer["storage_raw"] = storage_raw_dict
 
+    # Save raw statistics for API unnormalization
+    normalizer["features_mean"] = (features_df.loc[_train_mask].mean().values 
+                                   if _train_mask is not None else features_df.mean().values)
+    normalizer["features_std"] = (features_df.loc[_train_mask].std().replace(0, 1).values + 1e-8 
+                                  if _train_mask is not None else features_df.std().replace(0, 1).values + 1e-8)
+    normalizer["climate_mean"] = (climate_df.loc[_train_mask].mean().values 
+                                  if _train_mask is not None else climate_df.mean().values)
+    normalizer["climate_std"] = (climate_df.loc[_train_mask].std().replace(0, 1).values + 1e-8 
+                                 if _train_mask is not None else climate_df.std().replace(0, 1).values + 1e-8)
+
     features_df = standardize(features_df)
     climate_df = standardize(climate_df)
     inflow_df = standardize(inflow_df)

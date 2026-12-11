@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        .page-transition-active {
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-transition-exit {
+            transition: opacity 300ms ease-in, transform 300ms ease-in;
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#141313",
+                "surface": "#141313",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container-low": "#1c1b1b",
+                "surface-container": "#201f1f",
+                "surface-container-high": "#2a2a2a",
+                "surface-container-highest": "#353434",
+                "surface-bright": "#3a3939",
+                "surface-variant": "#353434",
+                "surface-tint": "#c6c6c7",
+                "primary": "#ffffff",
+                "on-primary": "#2f3131",
+                "primary-container": "#e2e2e2",
+                "on-primary-container": "#636565",
+                "secondary": "#c7c6c6",
+                "on-secondary": "#2f3131",
+                "secondary-container": "#484949",
+                "on-secondary-container": "#b8b8b8",
+                "outline": "#8e9192",
+                "outline-variant": "#444748",
+                "on-background": "#e5e2e1",
+                "on-surface": "#e5e2e1",
+                "on-surface-variant": "#c4c7c8",
+                "inverse-surface": "#e5e2e1",
+                "inverse-on-surface": "#313030",
+                "accent": "#4dd0e1",
+                "accent-secondary": "#7bd0ff",
+                "success": "#4caf50",
+                "error": "#ffb4ab"
+        },
+        "fontFamily": {
+                "sans": ["Manrope", "sans-serif"],
+                "serif": ["Noto Serif", "serif"],
+                "body-sm": ["Manrope", "sans-serif"],
+                "body-md": ["Manrope", "sans-serif"],
+                "body-lg": ["Manrope", "sans-serif"],
+                "label-sm": ["Manrope", "sans-serif"],
+                "label-md": ["Manrope", "sans-serif"],
+                "headline-sm": ["Noto Serif", "serif"],
+                "headline-md": ["Noto Serif", "serif"],
+                "headline-lg": ["Noto Serif", "serif"],
+                "display-lg": ["Noto Serif", "serif"],
+                "mono-data": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
+        },
+        "spacing": {
+                "unit": "8px",
+                "container-max": "1200px",
+                "margin-mobile": "20px",
+                "gutter": "32px",
+                "section-gap": "120px",
+                "gutter-desktop": "32px",
+                "space-xs": "4px",
+                "space-sm": "8px",
+                "space-md": "16px",
+                "space-lg": "24px",
+                "space-xl": "48px"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-accent-container selection:text-accent">
+<nav class="bg-surface/85 backdrop-blur-xl border-b border-outline-variant w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1200px] mx-auto">
+<div class="flex items-center gap-2 shrink-0">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <div class="flex flex-col">
+        <span class="text-sm font-bold tracking-tight text-accent leading-none" style="font-family: 'Manrope', sans-serif;">GNN-RESERVOIRNET</span>
+        <span class="text-[9px] text-accent-secondary tracking-widest uppercase leading-tight mt-0.5" style="font-family: 'Manrope', sans-serif;">Reservoir Intelligence</span>
+    </div>
+</div>
+<div class="hidden lg:flex gap-6 items-center" style="font-family: 'Manrope', sans-serif;">
+<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="template.html">Overview</a>
+<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="network.html">Network</a>
+<a class="text-accent text-sm font-medium border-b border-accent pb-1" href="forecast.html">Forecasts</a>
+<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="climate.html">Climate</a>
+<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="explain.html">Explainability</a>
+<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="#">Performance</a>
+
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded">
+    <div class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></div>
+    <span class="text-[10px] font-semibold text-accent tracking-wider uppercase" style="font-family: 'Manrope', sans-serif;">Model Ready</span>
+</div>
+<div class="relative">
+    <input type="text" placeholder="Search reservoir..." class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-4 pr-4 text-xs text-accent placeholder:text-accent-secondary focus:outline-none focus:border-outline w-48 transition-colors" style="font-family: 'Manrope', sans-serif;">
+</div>
+</div>
+<button class="lg:hidden p-2 text-accent">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- MAIN VIEWPORT -->
+<main class="w-full pt-16 flex-1 bg-surface-container-lowest">
+<div class="flex flex-col w-full pb-space-xl">
+<!-- 2. SPACIOUS & MINIMAL HEADER -->
+<section class="w-full px-gutter md:px-gutter-desktop pt-space-xl pb-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-accent font-semibold">FORECASTS</span>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-semibold">
+              See what the network predicts next.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-3xl">
+              Explore 12-week probabilistic inflow forecasts across connected reservoirs.
+            </p>
+</div>
+<!-- Clean Metadata Strip -->
+<div class="flex flex-wrap items-center gap-3 pt-1 font-mono-data text-[11px] text-on-surface-variant">
+<span class="text-on-surface font-medium">10 RESERVOIRS</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface font-medium">12-WEEK HORIZON</span>
+<span class="text-outline-variant">•</span>
+<span class="text-accent font-medium">P10–P50–P90</span>
+<span class="text-outline-variant">•</span>
+<span class="text-accent-secondary font-medium">MODEL READY</span>
+</div>
+</div>
+</section>
+<!-- 3. FORECAST CONTROLS (Clean, Single Horizontal Bar) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-sm bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="w-full bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md flex-1">
+<!-- Control 1 -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded border border-outline-variant/20 flex flex-col justify-center relative">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">RESERVOIR</span>
+<div class="flex items-center justify-between mt-1 relative">
+<select id="res-select" class="w-full bg-transparent outline-none cursor-pointer font-headline-sm text-[15px] text-on-surface font-semibold z-10 h-full">
+<option class="bg-surface-container-high text-on-surface" value="0">Nagarjuna Sagar</option>
+<option class="bg-surface-container-high text-on-surface" value="1" selected>Srisailam</option>
+<option class="bg-surface-container-high text-on-surface" value="2">Almatti</option>
+<option class="bg-surface-container-high text-on-surface" value="3">Tungabhadra</option>
+<option class="bg-surface-container-high text-on-surface" value="4">Mettur</option>
+<option class="bg-surface-container-high text-on-surface" value="5">KRS</option>
+<option class="bg-surface-container-high text-on-surface" value="6">Jayakwadi</option>
+<option class="bg-surface-container-high text-on-surface" value="7">Ujjani</option>
+<option class="bg-surface-container-high text-on-surface" value="8">Koyna</option>
+<option class="bg-surface-container-high text-on-surface" value="9">Ukai</option>
+</select>
+<!-- Removed custom expand_more icon to prevent double arrows -->
+</div>
+</div>
+<!-- Control 2 -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded border border-outline-variant/20 flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FORECAST HORIZON</span>
+<div class="flex items-center gap-4 mt-1">
+<button id="btn-dec-weeks" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center transition-colors text-on-surface hover:text-accent border border-outline-variant/30 shadow-sm"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span id="weeks-display" class="font-headline-sm text-[15px] text-on-surface font-semibold flex-1 text-center">6 Weeks</span>
+<button id="btn-inc-weeks" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center transition-colors text-on-surface hover:text-accent border border-outline-variant/30 shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+</div>
+<!-- Control 3 -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded border border-outline-variant/20 flex flex-col justify-center relative">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">VALIDATION WINDOW</span>
+<div class="flex items-center justify-between mt-1 relative">
+<select id="batch-select" class="w-full bg-transparent outline-none cursor-pointer font-headline-sm text-[15px] text-on-surface font-semibold z-10 h-full">
+<option class="bg-surface-container-high text-on-surface" value="0">Sample #0 (Dry)</option>
+<option class="bg-surface-container-high text-on-surface" value="6">Sample #6</option>
+<option class="bg-surface-container-high text-on-surface" value="13" selected>Sample #13 (Real Inflow)</option>
+<option class="bg-surface-container-high text-on-surface" value="14">Sample #14</option>
+</select>
+<!-- Removed custom expand_more icon to prevent double arrows -->
+</div>
+</div>
+<!-- Variable Control Removed as requested -->
+</div>
+<!-- Action Button -->
+<div class="shrink-0 flex items-center">
+<button id="btn-run-forecast" class="w-full xl:w-auto px-space-lg py-3 rounded bg-accent text-on-primary font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 hover:bg-accent-fixed transition-all shadow-[0_0_16px_rgba(72,239,239,0.25)] active:scale-95">
+<span>RUN FORECAST</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. GRAPH #1 (HERO TIME-SERIES VISUALIZATION) + FORECAST SIGNAL -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-md items-stretch">
+<!-- GRAPH #1: Main Focal Point (Hero Time-Series) -->
+<div class="lg:col-span-9 bg-surface-container rounded border border-outline-variant/30 p-space-md md:p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-sm gap-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">12-WEEK PROBABILISTIC INFLOW FORECAST</h2>
+<p id="res-title-display" class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Srisailam · Krishna Basin</p>
+</div>
+<!-- Clean Legend -->
+<div class="flex flex-wrap items-center gap-space-md font-mono-data text-[11px] text-on-surface-variant"><div class="flex items-center gap-1.5">
+<span class="w-3.5 h-1 bg-accent rounded-full shadow-[0_0_6px_rgba(72,239,239,0.6)]"></span>
+<span class="text-on-surface font-medium">P50 Median</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded bg-indigo-500/20 border border-indigo-400/50"></span>
+<span>P10–P90 Range</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-0.5 bg-amber-500"></span>
+<span>Observed Baseline</span>
+</div></div>
+</div>
+<!-- Crisp SVG Time-Series Chart -->
+<div class="relative w-full h-[400px] bg-surface-container-low rounded border border-outline-variant/20 p-space-sm overflow-hidden flex flex-col justify-between mt-space-sm"><!-- Ambient Glow -->
+<div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-accent/5 blur-3xl pointer-events-none"></div>
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 820 340">
+<defs>
+<!-- Translucent Blue-to-Violet gradient for P10-P90 uncertainty envelope -->
+<lineargradient id="uncertaintyEnvelopeGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#4f46e5" stop-opacity="0.35"></stop>
+<stop offset="50%" stop-color="#6366f1" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#818cf8" stop-opacity="0.10"></stop>
+</lineargradient>
+<!-- Vibrant Glowing Cyan P50 Forecast Curve -->
+<lineargradient id="cyanP50Grad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#38bdf8"></stop>
+<stop offset="50%" stop-color="#48efef"></stop>
+<stop offset="100%" stop-color="#26dcdd"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle Shading for Historical Baseline Region (Left of Today marker at x=200) -->
+<rect fill="#181c20" height="285" opacity="0.6" width="150" x="50" y="20"></rect>
+<!-- Horizontal Gridlines & Y-Axis Scale -->
+<g class="text-[11px] font-mono-data fill-outline opacity-60">
+<line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="35" y2="35"></line>
+<text x="12" y="39">4000</text>
+<line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="105" y2="105"></line>
+<text x="12" y="109">3000</text>
+<line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="175" y2="175"></line>
+<text x="12" y="179">2000</text>
+<line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="245" y2="245"></line>
+<text x="12" y="249">1000</text>
+<line stroke="#31353a" stroke-width="1" x1="50" x2="800" y1="305" y2="305"></line>
+<text x="32" y="309">0</text>
+</g>
+<!-- P10-P90 Uncertainty Envelope (Translucent blue-to-violet fill, widening significantly Weeks 8-12) -->
+<polygon id="forecast-svg-envelope" fill="url(#uncertaintyEnvelopeGrad)" points="
+    200,238
+    260,220
+    325,195
+    390,160
+    455,128
+    520,95
+    585,120
+    650,150
+    715,178
+    800,195
+    800,295
+    715,275
+    650,255
+    585,238
+    520,220
+    455,225
+    390,230
+    325,236
+    260,240
+    200,238
+  "></polygon>
+<!-- P90 Upper Bound Subtle Dash -->
+<polyline id="forecast-svg-p90" fill="none" points="200,238 260,220 325,195 390,160 455,128 520,95 585,120 650,150 715,178 800,195" stroke="#818cf8" stroke-dasharray="3 3" stroke-opacity="0.6" stroke-width="1.2"></polyline>
+<!-- P10 Lower Bound Subtle Dash -->
+<polyline id="forecast-svg-p10" fill="none" points="200,238 260,240 325,236 390,230 455,225 520,220 585,238 650,255 715,275 800,295" stroke="#818cf8" stroke-dasharray="3 3" stroke-opacity="0.6" stroke-width="1.2"></polyline>
+<!-- Historical / Actual Inflow (Warm Muted Amber / Off-White Line up to TODAY marker at x=200) -->
+<path d="M 55,258 Q 125,264 200,238" fill="none" opacity="0.9" stroke="#f59e0b" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="55" cy="258" fill="#f59e0b" r="3.5"></circle>
+<circle cx="125" cy="264" fill="#f59e0b" r="3.5"></circle>
+<circle cx="200" cy="238" fill="#f59e0b" r="3.5"></circle>
+<!-- P50 Vibrant Cyan Median Forecast Curve -->
+<path id="forecast-svg-p50" d="M 200,238 Q 280,228 350,205 T 510,156 T 640,198 T 800,245" fill="none" stroke="url(#cyanP50Grad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+<circle cx="260" cy="228" fill="#48efef" r="3"></circle>
+<circle cx="325" cy="210" fill="#48efef" r="3"></circle>
+<circle cx="390" cy="188" fill="#48efef" r="3.5"></circle>
+<circle cx="455" cy="170" fill="#48efef" r="3.5"></circle>
+<circle cx="520" cy="156" fill="#56f9f9" r="4.5" stroke="#101418" stroke-width="2"></circle>
+<circle cx="585" cy="176" fill="#48efef" r="3.5"></circle>
+<circle cx="650" cy="198" fill="#48efef" r="3"></circle>
+<circle cx="715" cy="222" fill="#48efef" r="3"></circle>
+<circle cx="800" cy="245" fill="#48efef" r="3.5"></circle>
+<!-- TODAY Vertical Divider Marker at x = 200 (Between Week 3 and Week 4) -->
+<line opacity="0.85" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1.5" x1="200" x2="200" y1="20" y2="305"></line>
+<rect fill="#1c2024" height="16" rx="2" stroke="#f59e0b" stroke-width="1" width="40" x="180" y="16"></rect>
+<text fill="#f59e0b" font-family="Geist" font-size="9" font-weight="600" letter-spacing="0.08em" text-anchor="middle" x="200" y="28">TODAY</text>
+<!-- Week 6 Crosshair (x = 390) -->
+<line opacity="0.6" stroke="#48efef" stroke-dasharray="2 2" stroke-width="1.2" x1="390" x2="390" y1="35" y2="305"></line>
+<circle cx="390" cy="160" fill="#ffffff" r="3"></circle>
+<circle cx="390" cy="188" fill="#48efef" r="5" stroke="#101418" stroke-width="2"></circle>
+<circle cx="390" cy="230" fill="#ffffff" r="3"></circle>
+<!-- X-Axis Labels (Week 1 to Week 12) -->
+<g class="text-[11px] font-mono-data fill-outline opacity-80" text-anchor="middle">
+<text x="55" y="325">Week 1</text>
+<text x="125" y="325">Week 2</text>
+<text x="190" y="325">Week 3</text>
+<text x="260" y="325">Week 4</text>
+<text x="325" y="325">Week 5</text>
+<text class="font-semibold" fill="#48efef" x="390" y="325">Week 6</text>
+<text x="455" y="325">Week 7</text>
+<text x="520" y="325">Week 8</text>
+<text x="585" y="325">Week 9</text>
+<text x="650" y="325">Week 10</text>
+<text x="715" y="325">Week 11</text>
+<text x="790" y="325">Week 12</text>
+</g>
+</svg>
+<!-- Single Pinned Inspection Tooltip at Week 6 -->
+<div class="absolute left-[45%] top-[15%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-10 w-48">
+<div class="flex items-center justify-between font-mono-data text-[11px] pb-1 border-b border-outline-variant/30">
+<span class="text-accent font-semibold">Week 6</span>
+<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+</div>
+<div class="font-mono-data text-[12px] mt-1.5 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant text-[11px]">P50:</span>
+<span class="font-semibold text-accent">1,840 m³/s</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline text-[11px]">P10:</span>
+<span class="text-on-surface">1,220 m³/s</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline text-[11px]">P90:</span>
+<span class="text-on-surface">2,900 m³/s</span>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<!-- FORECAST SIGNAL (Beside Hero Visualization, Strictly Typography & Metrics, NO CHARTS) -->
+<div class="lg:col-span-3 bg-surface-container rounded border border-outline-variant/30 p-space-md md:p-space-lg flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold tracking-wider uppercase">FORECAST SIGNAL</span>
+<span class="material-symbols-outlined text-accent text-[18px]">sensors</span>
+</div>
+<!-- Confidence -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CONFIDENCE</span>
+<div class="mt-1 flex items-baseline gap-2">
+<span class="font-display-lg text-[36px] font-semibold text-accent leading-none">78%</span>
+<span class="font-mono-data text-[11px] text-outline">High Ensemble Agreement</span>
+</div>
+</div>
+<!-- Uncertainty -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">UNCERTAINTY</span>
+<div class="mt-1.5 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-accent-secondary/15 text-accent-secondary text-[11px] font-mono-data font-semibold">Moderate</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">±18% dispersion band</span>
+</div>
+</div>
+<!-- Peak Inflow -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">PEAK INFLOW</span>
+<div class="mt-1 font-headline-md text-headline-md text-on-surface font-semibold">Week 7</div>
+<div class="font-mono-data text-[12px] text-accent mt-0.5">2,980 m³/s crest projection</div>
+</div>
+<!-- Forecast Range -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FORECAST RANGE</span>
+<div class="mt-1 font-mono-data text-[14px] text-on-surface font-semibold">1,220 — 2,900 m³/s</div>
+<div class="font-mono-data text-[11px] text-outline mt-0.5">P10 to P90 bounds at Week 6</div>
+</div>
+</div>
+<!-- Action Link at Bottom -->
+<button class="w-full mt-space-md py-3 px-space-sm rounded bg-surface-container-high border border-outline-variant/30 text-on-surface font-label-md text-label-md tracking-wider uppercase font-semibold flex items-center justify-center gap-2 hover:bg-surface-variant hover:text-accent transition-colors">
+<span>VIEW FULL FORECAST</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 5. SIMPLE FORECAST SUMMARY (Compact Row of Exactly 4 Clean Metric Cards, NO CHARTS) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-sm bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<!-- Card 1 -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P50 PEAK</span>
+<div class="my-2">
+<span class="font-headline-lg text-headline-lg font-mono-data text-accent font-semibold">1,840</span>
+<span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Expected Median Peak</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">PEAK WEEK</span>
+<div class="my-2">
+<span class="font-headline-lg text-headline-lg font-mono-data text-on-surface font-semibold">Week 7</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Hydrograph Crest</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P10</span>
+<div class="my-2">
+<span class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">1,220</span>
+<span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Lower-Bound Inflow</span>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P90</span>
+<div class="my-2">
+<span class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">2,900</span>
+<span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Upper-Bound Inflow</span>
+</div>
+</div>
+</section>
+<!-- 6. FORECAST CONTEXT & WHAT INFLUENCES THIS FORECAST (Clean 2-Column Informational Section, Text & Flow Diagram ONLY, NO CHARTS) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto bg-surface-container rounded border border-outline-variant/30 p-space-md md:p-space-lg flex flex-col gap-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent text-[20px]">psychology</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold uppercase">FORECAST CONTEXT &amp; WHAT INFLUENCES THIS FORECAST?</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-3xl">
+          Multi-scale spatial-temporal conditioning that propagates meteorological forcings and upstream hydraulic routing into probabilistic reservoir predictions.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-2">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20 flex flex-col justify-between">
+<h3 class="font-headline-sm text-[15px] text-on-surface font-semibold leading-snug">Upstream reservoir relationships influence downstream forecasts.</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+<span class="font-mono-data text-[11px] text-outline uppercase tracking-wider">GNN spatial relationships</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20 flex flex-col justify-between">
+<h3 class="font-headline-sm text-[15px] text-on-surface font-semibold leading-snug">ENSO, IOD and large-scale climate conditions modify long-range expectations.</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-secondary"></span>
+<span class="font-mono-data text-[11px] text-outline uppercase tracking-wider">Climate module</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20 flex flex-col justify-between">
+<h3 class="font-headline-sm text-[15px] text-on-surface font-semibold leading-snug">Recent inflow, storage and catchment conditions shape the forecast.</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-mono-data text-[11px] text-outline uppercase tracking-wider">Temporal hydrology</span>
+</div>
+</div>
+</div>
+<a href="#" class="mt-space-sm font-label-md text-label-md tracking-wider uppercase text-outline hover:text-accent transition-colors flex items-center gap-1 w-fit">
+<span>WHAT INFLUENCES THIS FORECAST</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- 7. GRAPH #2 — NETWORK FORECAST MATRIX (Heatmap Matrix, Diverging Palette Indigo -> Neutral -> Amber -> Orange/Red, NO CYAN) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto bg-surface-container rounded border border-outline-variant/30 p-space-md md:p-space-lg flex flex-col gap-space-md">
+<!-- Header & 4 Insight Indicators -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-sm border-b border-outline-variant/20">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-secondary text-[20px]">grid_view</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold uppercase tracking-tight">NETWORK FORECAST MATRIX</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+          How forecast conditions evolve across the connected reservoir network.
+        </p>
+</div>
+<!-- 4 Compact Top Insight Indicators -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-data">
+<div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">NETWORK ACTIVITY</span>
+<span class="text-[13px] font-semibold text-amber-400 mt-0.5">Elevated</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">PEAK WEEK</span>
+<span class="text-[13px] font-semibold text-accent-secondary mt-0.5">Week 7</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">ELEVATED RESERVOIRS</span>
+<span class="text-[13px] font-semibold text-amber-400 mt-0.5">4 / 10</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">STRONGEST SIGNAL</span>
+<span class="text-[13px] font-semibold text-on-surface mt-0.5">Krishna Basin</span>
+</div>
+</div>
+</div>
+<!-- Heatmap Matrix Table Wrapper with Active Tooltip -->
+<div class="relative bg-surface-container-low rounded border border-outline-variant/20 p-space-md md:p-space-lg overflow-x-auto">
+<table class="w-full border-collapse font-mono-data text-[12px]">
+<thead>
+<tr class="text-outline text-left border-b border-outline-variant/30">
+<th class="py-3 pr-4 font-semibold uppercase tracking-wider w-48 text-[12px]">Reservoir</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W01</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W02</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W03</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W04</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W05</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W06</th>
+<th class="py-3 px-1.5 text-center font-semibold text-amber-400 text-[12px]">W07</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W08</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W09</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W10</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W11</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">W12</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 text-center">
+<!-- 1. Srisailam (Target - Highlighted) -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-semibold text-accent flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+<span>Srisailam</span>
+</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.82</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.85</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.96</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.18</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.25</div></td>
+<!-- Srisailam Week 7 (Active highlighted cell) -->
+<td class="p-1.5 relative">
+<div class="h-10 rounded flex items-center justify-center text-[12px] text-white font-bold ring-2 ring-accent shadow-[0_0_12px_rgba(72,239,239,0.5)]" style="background-color: #ea580c;">1.31</div>
+</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.22</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.12</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.98</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.88</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.84</div></td>
+</tr>
+<!-- 2. Nagarjuna Sagar -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Nagarjuna Sagar</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.79</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.81</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.92</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.95</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.04</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.15</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.24</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-white font-bold" style="background-color: #ea580c;">1.28</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.20</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.89</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.82</div></td>
+</tr>
+<!-- 3. Ujjani -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Ujjani</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.84</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.90</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.98</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.03</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.12</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.14</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.19</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.05</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.94</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.86</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.81</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.78</div></td>
+</tr>
+<!-- 4. Almatti -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Almatti</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.92</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.04</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.18</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-white font-bold" style="background-color: #ea580c;">1.34</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.26</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.16</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.93</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.85</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.82</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.78</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.76</div></td>
+</tr>
+<!-- 5. Jayakwadi -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Jayakwadi</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.86</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.91</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.94</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.97</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.06</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.11</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.10</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.98</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.89</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.85</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.80</div></td>
+</tr>
+<!-- 6. Tungabhadra -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Tungabhadra</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.88</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.96</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.04</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.15</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.22</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.20</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.14</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.03</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.95</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.87</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.83</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.79</div></td>
+</tr>
+<!-- 7. Krishnaraja Sagara -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Krishnaraja Sagara</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.94</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.99</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.08</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.12</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.17</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.13</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.04</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.96</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.89</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.84</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.80</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.77</div></td>
+</tr>
+<!-- 8. Mettur -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Mettur</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.85</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.88</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.93</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.98</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.03</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.10</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.15</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-100 font-medium" style="background-color: #d97706;">1.18</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.06</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.95</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.87</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.82</div></td>
+</tr>
+<!-- 9. Ukai -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Ukai</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.89</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.93</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.95</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.98</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.05</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.06</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.02</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.97</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.90</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.86</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.83</div></td>
+</tr>
+<!-- 10. Sardar Sarovar -->
+<tr class="group hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface">Sardar Sarovar</td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.91</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.94</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.96</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.01</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">1.04</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.09</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.11</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-amber-200 font-medium" style="background-color: #b45309;">1.08</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-slate-300 font-medium" style="background-color: #1e293b;">0.99</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.92</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.88</div></td>
+<td class="p-2"><div class="h-10 rounded flex items-center justify-center text-[12px] text-indigo-200 font-medium" style="background-color: #312e81;">0.85</div></td>
+</tr>
+</tbody>
+</table>
+<!-- Pinned Interaction Tooltip on Srisailam Week 7 -->
+<div class="absolute left-[54%] top-[10%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-10 w-52">
+<div class="flex items-center justify-between font-mono-data text-[11px] pb-1 border-b border-outline-variant/30">
+<span class="text-accent font-semibold">Srisailam · Week 7</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-400 font-bold uppercase">ELEVATED</span>
+</div>
+<div class="font-mono-data text-[12px] mt-1.5 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-outline text-[11px]">Forecast:</span>
+<span class="font-semibold text-accent">2,410 m³/s</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline text-[11px]">Baseline:</span>
+<span class="text-on-surface">1,840 m³/s</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline text-[11px]">Deviation:</span>
+<span class="text-amber-400 font-semibold">+31%</span>
+</div>
+<div class="flex justify-between items-center pt-0.5 text-[10px] text-on-surface-variant border-t border-outline-variant/20">
+<span>Condition:</span>
+<span class="text-amber-300 font-medium">Elevated Inflow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Heatmap Legend Underneath -->
+<div class="flex flex-wrap items-center gap-space-md font-mono-data text-[11px] pt-1">
+<span class="text-outline uppercase text-[10px] tracking-wider font-medium">SCALE:</span>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-3 rounded-sm" style="background-color: #312e81;"></span>
+<span class="text-indigo-300">&lt;0.90 BELOW NORMAL</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-3 rounded-sm" style="background-color: #1e293b;"></span>
+<span class="text-on-surface-variant">0.90–1.09 NORMAL</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-3 rounded-sm" style="background-color: #d97706;"></span>
+<span class="text-amber-300">1.10–1.29 ELEVATED</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-3 rounded-sm" style="background-color: #ea580c;"></span>
+<span class="text-orange-400">≥1.30 HIGH</span>
+</div>
+</div>
+<!-- Network Signal Interpretation Strip Directly Below Matrix -->
+<div class="bg-surface-container-low p-space-md rounded border border-outline-variant/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-accent-secondary text-[18px]">cell_tower</span>
+<span class="font-mono-data text-[12px] font-semibold text-accent-secondary uppercase tracking-wider">NETWORK SIGNAL:</span>
+</div>
+<p class="font-body-sm text-[13px] text-on-surface">
+          Elevated conditions concentrate around weeks 6–8, with the strongest signal across the Krishna basin.
+        </p>
+</div>
+<a class="shrink-0 px-4 py-2 rounded bg-surface-container-high border border-outline-variant/30 text-accent font-label-md text-label-md tracking-wider uppercase font-semibold flex items-center gap-2 hover:bg-surface-variant hover:text-accent-fixed transition-colors shadow-sm" data-path="network" href="#">
+<span>VIEW NETWORK</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 8. WHY A RANGE? (Small, Elegant Educational Section, Exactly 3 Simple Cards, NO CHARTS) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto bg-surface-container rounded border border-outline-variant/30 p-space-md md:p-space-lg flex flex-col gap-space-md">
+<div class="max-w-3xl">
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold uppercase">WHY A RANGE?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+              The model produces a probabilistic forecast rather than a single point estimate.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- P10 Card (Subtle Violet Accent) -->
+<div class="bg-surface-container-low p-space-md rounded border border-indigo-500/30 flex flex-col justify-between shadow-[0_0_12px_rgba(99,102,241,0.06)]">
+<div>
+<div class="flex items-center justify-between pb-2">
+<span class="font-mono-data text-headline-sm text-indigo-400 font-bold">P10</span>
+<span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/20 text-indigo-300 text-[10px] font-mono-data font-semibold">LOWER BOUND</span>
+</div>
+<h3 class="font-headline-sm text-[14px] text-on-surface font-semibold mt-1">Lower-Flow Scenario</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                  Drought protection and minimum operational floor during delayed precipitation or prolonged dry spells.
+                </p>
+</div>
+</div>
+<!-- P50 Card (Subtle Cyan Accent) -->
+<div class="bg-surface-container-low p-space-md rounded border border-accent/30 flex flex-col justify-between shadow-[0_0_12px_rgba(72,239,239,0.08)]">
+<div>
+<div class="flex items-center justify-between pb-2">
+<span class="font-mono-data text-headline-sm text-accent font-bold">P50</span>
+<span class="px-2 py-0.5 rounded bg-accent/15 border border-accent/30 text-accent text-[10px] font-mono-data font-bold">MEDIAN</span>
+</div>
+<h3 class="font-headline-sm text-[14px] text-on-surface font-semibold mt-1">Median Forecast</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                  Operational baseline for scheduled release dispatch, power grid balancing, and baseline allocations.
+                </p>
+</div>
+</div>
+<!-- P90 Card (Subtle Amber Accent) -->
+<div class="bg-surface-container-low p-space-md rounded border border-amber-500/30 flex flex-col justify-between shadow-[0_0_12px_rgba(245,158,11,0.06)]">
+<div>
+<div class="flex items-center justify-between pb-2">
+<span class="font-mono-data text-headline-sm text-amber-400 font-bold">P90</span>
+<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/20 text-amber-300 text-[10px] font-mono-data font-semibold">UPPER BOUND</span>
+</div>
+<h3 class="font-headline-sm text-[14px] text-on-surface font-semibold mt-1">Higher-Flow Scenario</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                  Flood risk mitigation, crest headroom management, and emergency spillway readiness under peak influx.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. BOTTOM SYSTEM NAVIGATION CARDS (Network, Climate, Explainability) -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1: Network -->
+<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-accent/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="network" href="#">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent text-[20px] group-hover:scale-105 transition-transform">hub</span>
+<span class="font-headline-sm text-[15px] text-on-surface font-semibold uppercase">NETWORK</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Explore the connected reservoir graph.
+              </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-accent group-hover:text-accent-fixed transition-colors">
+<span>EXPLORE NETWORK</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 2: Climate -->
+<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-secondary/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="climate" href="#">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent-secondary text-[20px] group-hover:scale-105 transition-transform">cloud</span>
+<span class="font-headline-sm text-[15px] text-on-surface font-semibold uppercase">CLIMATE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Understand the large-scale signals shaping the forecast.
+              </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-accent-secondary group-hover:text-accent-secondary-fixed transition-colors">
+<span>EXPLORE CLIMATE</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 3: Explainability -->
+<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-accent/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="explainability" href="#">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent text-[20px] group-hover:scale-105 transition-transform">visibility</span>
+<span class="font-headline-sm text-[15px] text-on-surface font-semibold uppercase">EXPLAINABILITY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Understand why the model made this prediction.
+              </p>
+</div>
+<div class="mt-space-md flex items-center gap-1.5 font-label-md text-label-md uppercase tracking-wider text-accent group-hover:text-accent-fixed transition-colors">
+<span>EXPLORE EXPLAINABILITY</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="w-full bg-surface-container-lowest/95 border-t border-outline-variant/30 py-space-sm px-gutter md:px-gutter-desktop">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-space-xs font-mono-data text-mono-data text-on-surface-variant/80">
+<div class="flex items-center gap-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-accent/60"></span>
+<span class="tracking-wider uppercase">EARTH RES-09 OBSERVATION MESH | GRAPH NEURAL SPATIAL ENGINE V3.4</span>
+</div>
+<div class="tracking-widest uppercase text-label-sm font-label-sm">© 2026 GNN-RESERVOIRNET INTELLIGENCE LABS</div>
+</div>
+</footer>
+<script src="api.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Forecast Horizon Logic
+    const decBtn = document.getElementById("btn-dec-weeks");
+    const incBtn = document.getElementById("btn-inc-weeks");
+    const weeksDisplay = document.getElementById("weeks-display");
+    
+    let currentData = null;
+
+    const drawChart = (data, weeksToDraw) => {
+        if (!data || !data.weeks) return;
+        
+        const mapY = (val) => Math.max(20, Math.min(305, 305 - (val / 4000) * 270));
+        const xs = [55, 125, 200, 260, 325, 390, 455, 520, 585, 650, 715, 800];
+        
+        const p50Path = document.getElementById("forecast-svg-p50");
+        const p10Path = document.getElementById("forecast-svg-p10");
+        const p90Path = document.getElementById("forecast-svg-p90");
+        const env = document.getElementById("forecast-svg-envelope");
+        
+        let p50d = `M ${xs[2]},${mapY(data.p50[2])}`;
+        let p10pts = [];
+        let p90pts = [];
+        
+        const maxIndex = Math.min(11, 2 + weeksToDraw);
+        
+        for (let i = 2; i <= maxIndex; i++) {
+            if (i > 2) p50d += ` L ${xs[i]},${mapY(data.p50[i])}`;
+            p10pts.push(`${xs[i]},${mapY(data.p10[i])}`);
+            p90pts.push(`${xs[i]},${mapY(data.p90[i])}`);
+        }
+        
+        if (p50Path) p50Path.setAttribute("d", p50d);
+        if (p10Path) p10Path.setAttribute("points", p10pts.join(" "));
+        if (p90Path) p90Path.setAttribute("points", p90pts.join(" "));
+        
+        if (env) {
+            let envPts = [...p90pts, ...[...p10pts].reverse()];
+            env.setAttribute("points", envPts.join(" "));
+        }
+
+        // Update summary peak metric up to the drawn weeks
+        document.querySelectorAll(".font-headline-lg.font-mono-data.text-accent.font-semibold").forEach(el => {
+            const peak = Math.max(...data.p50.slice(2, maxIndex + 1));
+            el.textContent = peak.toLocaleString('en-US');
+        });
+    };
+
+    if (decBtn && incBtn && weeksDisplay) {
+        let currentWeeks = parseInt(weeksDisplay.textContent) || 6;
+        
+        const updateDisplay = () => {
+            weeksDisplay.textContent = currentWeeks + " Week" + (currentWeeks !== 1 ? "s" : "");
+            if (currentData) drawChart(currentData, currentWeeks);
+        };
+        
+        decBtn.addEventListener("click", () => {
+            if (currentWeeks > 1) {
+                currentWeeks--;
+                updateDisplay();
+            }
+        });
+        
+        incBtn.addEventListener("click", () => {
+            if (currentWeeks < 12) {
+                currentWeeks++;
+                updateDisplay();
+            }
+        });
+    }
+
+    // 2. RUN FORECAST Logic
+    const runBtn = document.getElementById("btn-run-forecast");
+    const resSelect = document.getElementById("res-select");
+    const batchSelect = document.getElementById("batch-select");
+    const title = document.getElementById("res-title-display");
+
+    if (runBtn && typeof APIService !== 'undefined') {
+        runBtn.addEventListener("click", async () => {
+            const ogContent = runBtn.innerHTML;
+            runBtn.innerHTML = '<span>SYNCING...</span><span class="material-symbols-outlined text-[18px] animate-spin">sync</span>';
+            
+            const resIdx = parseInt(resSelect.value) || 1;
+            const resName = resSelect.options[resSelect.selectedIndex].text;
+            const batchNum = parseInt(batchSelect.value) || 13;
+            
+            if (title) title.textContent = `${resName} · Krishna Basin`;
+            
+            const data = await APIService.getForecast(batchNum, resIdx);
+            
+            if (data && data.weeks) {
+                currentData = data;
+                let currentWeeks = parseInt(weeksDisplay.textContent) || 6;
+                drawChart(currentData, currentWeeks);
+            }
+            
+            setTimeout(() => {
+                runBtn.innerHTML = ogContent;
+            }, 500);
+        });
+    }
+});
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("page-transition-enter");
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.body.classList.remove("page-transition-enter");
+                document.body.classList.add("page-transition-active");
+            });
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') && (link.getAttribute('href').endsWith('.html') || link.getAttribute('href').endsWith('.txt'))) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href');
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 300);
+                });
+            }
+        });
+    });
+</script>
+</body></html>

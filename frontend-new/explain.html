@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+
+<style>
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        .page-transition-active {
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-transition-exit {
+            transition: opacity 300ms ease-in, transform 300ms ease-in;
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* Custom Stream & Micro-interaction Animations */
+    @keyframes flowTracers {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes subtleBeaconPulse {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.6); opacity: 0.15; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes shimmerBar {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 6px rgba(0, 229, 255, 0.4), inset 0 0 4px rgba(0, 229, 255, 0.2); }
+      50% { box-shadow: 0 0 16px rgba(0, 229, 255, 0.75), inset 0 0 8px rgba(0, 229, 255, 0.35); }
+    }
+    @keyframes amberPulseGlow {
+      0%, 100% { box-shadow: 0 0 6px rgba(255, 159, 67, 0.35); }
+      50% { box-shadow: 0 0 14px rgba(255, 159, 67, 0.7); }
+    }
+    @keyframes ambientBreathe {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 229, 255, 0.28); }
+      50% { box-shadow: 0 0 24px rgba(0, 229, 255, 0.55); }
+    }
+
+    .animate-stream-fast {
+      stroke-dasharray: 6 6;
+      animation: flowTracers 1.2s linear infinite;
+    }
+    .animate-stream-med {
+      stroke-dasharray: 5 6;
+      animation: flowTracers 1.8s linear infinite;
+    }
+    .animate-stream-slow {
+      stroke-dasharray: 4 5;
+      animation: flowTracers 2.4s linear infinite;
+    }
+    .shimmer-active {
+      background: linear-gradient(90deg, #00e5ff 0%, #a5f7ff 50%, #00e5ff 100%);
+      background-size: 200% 100%;
+      animation: shimmerBar 3.5s ease-in-out infinite;
+    }
+    .badge-confidence-pulse {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    .btn-breathe-glow {
+      animation: ambientBreathe 2.8s ease-in-out infinite;
+    }
+    .beacon-ring-1 {
+      animation: subtleBeaconPulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      transform-origin: center;
+    }
+    .beacon-ring-2 {
+      animation: subtleBeaconPulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      animation-delay: 1.4s;
+      transform-origin: center;
+    }
+
+    /* Bar Load & State Transitions */
+    .feature-bar-positive {
+      transform-origin: left center;
+      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+    .feature-bar-negative {
+      transform-origin: right center;
+      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Active Highlight Cards Linkage */
+    .card-highlight-active {
+      border-color: rgba(0, 229, 255, 0.7) !important;
+      background-color: rgba(0, 229, 255, 0.08) !important;
+      transform: translateX(4px);
+    }
+    .card-highlight-amber {
+      border-color: rgba(255, 159, 67, 0.7) !important;
+      background-color: rgba(255, 159, 67, 0.08) !important;
+      transform: translateX(4px);
+    }
+
+    /* SVG node styles */
+    .svg-node {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .svg-node:hover {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.85));
+    }
+    .svg-edge-path {
+      transition: stroke-width 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#0a0f13",
+            "surface": "#101418",
+            "surface-dim": "#0c1014",
+            "surface-container-lowest": "#070b0e",
+            "surface-container-low": "#11171d",
+            "surface-container": "#161e26",
+            "surface-container-high": "#1d2630",
+            "surface-container-highest": "#25303c",
+            "outline": "#859493",
+            "outline-variant": "#223042",
+            "primary": "#00e5ff",
+            "primary-container": "#00d2d3",
+            "on-primary": "#003737",
+            "on-primary-container": "#002020",
+            "on-surface": "#e0e3e8",
+            "on-surface-variant": "#93a3b0",
+            "secondary": "#7bd0ff",
+            "error": "#ffb4ab",
+            "amber-accent": "#ff9f43"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          fontFamily: {
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Geist", "sans-serif"],
+            "headline-md": ["Geist", "sans-serif"],
+            "headline-sm": ["Geist", "sans-serif"],
+            "mono-data": ["Geist", "monospace"],
+            "label-md": ["Geist", "sans-serif"],
+            "label-sm": ["Geist", "sans-serif"],
+            "display-lg": ["Geist", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary/20 selection:text-primary">
+<!-- TOP APP HEADER -->
+<header class="fixed top-0 w-full z-50 bg-[#0a0f13]/90 backdrop-blur-md border-b border-[#223042]/70">
+<div class="h-16 w-full max-w-[1400px] mx-auto px-6 lg:px-8 flex items-center justify-between gap-6">
+<div class="flex items-center gap-8 shrink-0">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="relative flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#00e5ff] group-hover:scale-125 transition-transform duration-300"></div>
+<div class="absolute w-4 h-4 rounded-full bg-primary/25 animate-ping"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[15px] font-semibold tracking-wider text-on-surface uppercase group-hover:text-primary transition-colors duration-200">GNN-RESERVOIRNET</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant tracking-widest uppercase">RESERVOIR INTELLIGENCE</span>
+</div>
+</a>
+<nav class="hidden xl:flex items-center gap-1" data-active-classes="bg-primary/10 text-primary border border-primary/30">
+<a class="px-3.5 py-1.5 font-label-md text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 rounded transition-all duration-200 hover:-translate-y-0.5" data-path="overview" href="template.html">Overview</a>
+<a class="px-3.5 py-1.5 font-label-md text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 rounded transition-all duration-200 hover:-translate-y-0.5" data-path="network" href="network.html">Network</a>
+<a class="px-3.5 py-1.5 font-label-md text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 rounded transition-all duration-200 hover:-translate-y-0.5" data-path="forecasts" href="forecast.html">Forecasts</a>
+<a class="px-3.5 py-1.5 font-label-md text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 rounded transition-all duration-200 hover:-translate-y-0.5" data-path="climate" href="climate.html">Climate</a>
+<a aria-current="page" class="px-3.5 py-1.5 uppercase tracking-wider font-semibold text-xs rounded bg-primary/15 text-primary border border-primary/30 shadow-[0_0_10px_rgba(0,229,255,0.15)] transition-all duration-200" data-path="reservoir-explainability" href="explain.html">Explainability</a>
+<a class="px-3.5 py-1.5 font-label-md text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 rounded transition-all duration-200 hover:-translate-y-0.5" data-path="performance" href="#">Performance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded bg-[#11171d] border border-[#223042] text-primary shadow-[0_0_12px_rgba(0,229,255,0.15)] hover:border-primary/50 transition-all cursor-default">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_6px_#00e5ff]"></span>
+</span>
+<span class="font-mono-data text-[11px] tracking-wider font-medium">MODEL READY</span>
+</div>
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-[#11171d] border border-[#223042] text-on-surface-variant w-64 hover:border-primary/40 focus-within:border-primary/60 transition-colors cursor-text">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+<span class="font-mono-data text-xs text-on-surface-variant flex-1">Search basins...</span>
+<kbd class="px-1.5 py-0.5 rounded bg-[#1a232e] text-on-surface-variant font-mono-data text-[10px] border border-[#223042]/50">⌘K</kbd>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary hover:scale-105 hover:bg-primary/30 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN VIEWPORT -->
+<main class="w-full pt-16 bg-background flex-1">
+<div class="w-full max-w-[1400px] mx-auto px-6 lg:px-8 py-10 flex flex-col gap-20">
+<!-- 1. XAI HERO & CONTEXT (Answers: What prediction is being explained?) -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_6px_#00e5ff]"></span>
+</span>
+<span class="font-mono-data text-xs text-primary font-semibold uppercase tracking-widest">MODEL EXPLAINABILITY</span>
+<span class="text-on-surface-variant/40 font-mono-data text-xs">/</span>
+<span class="font-mono-data text-xs text-on-surface-variant">T-0 INFERENCE CONTEXT</span>
+</div>
+<h1 class="font-headline-lg text-3xl md:text-4xl text-on-surface font-semibold tracking-tight">
+            Understand why the model predicted it.
+          </h1>
+<p class="font-body-lg text-base md:text-lg text-on-surface-variant max-w-3xl">
+            Trace the climate, hydrological, temporal, and spatial signals that shaped the GNN-ReservoirNet forecast.
+          </p>
+</div>
+<!-- Sleek, Compact Context Telemetry Strip -->
+<div class="w-full bg-[#0c1014] border border-[#223042]/60 rounded px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-sm hover:border-[#223042] transition-colors"><div class="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs font-mono-data"><div class="flex items-center gap-2 group cursor-pointer"><span class="text-on-surface-variant/80 uppercase tracking-widest text-[10px]">Reservoir</span><span class="text-on-surface font-medium flex items-center gap-1.5 group-hover:text-primary transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_#00e5ff]"></span>Srisailam (R01)</span></div><div class="h-3 w-px bg-[#223042]/80 hidden sm:block"></div><div class="flex items-center gap-2"><span class="text-on-surface-variant/80 uppercase tracking-widest text-[10px]">Forecast Horizon</span><span class="text-on-surface font-medium">Week 7 (+49 Days)</span></div><div class="h-3 w-px bg-[#223042]/80 hidden sm:block"></div><div class="flex items-center gap-2"><span class="text-on-surface-variant/80 uppercase tracking-widest text-[10px]">Prediction</span><span class="text-primary font-semibold">P50 Inflow (2,410 m³/s)</span></div><div class="h-3 w-px bg-[#223042]/80 hidden sm:block"></div><div class="flex items-center gap-2"><span class="text-on-surface-variant/80 uppercase tracking-widest text-[10px]">Model</span><span class="text-on-surface-variant">GNN-ReservoirNet v3.4</span></div></div><div class="flex items-center gap-2 shrink-0"><span class="badge-confidence-pulse px-2.5 py-0.5 rounded bg-primary/10 border border-primary/30 font-mono-data text-[11px] text-primary font-medium tracking-wide cursor-default flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-primary animate-pulse"></span>Confidence: 91.4% (P10–P90 spread: ±340 m³/s)</span></div></div>
+</section>
+<!-- 2. PRIMARY SECTION — WHAT INFLUENCED THE PREDICTION? (Feature Attribution) -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#223042] pb-4">
+<div class="flex flex-col gap-1.5 max-w-3xl">
+<div class="flex items-center gap-2 font-mono-data text-xs">
+<span class="text-primary font-medium">01</span>
+<span class="text-on-surface-variant">/</span>
+<span class="text-on-surface-variant uppercase tracking-wider">FEATURE ATTRIBUTION (WHAT)</span>
+</div>
+<h2 class="font-headline-lg text-2xl md:text-[26px] font-semibold text-on-surface tracking-tight">
+              What influenced the prediction?
+            </h2>
+<p class="font-body-md text-sm text-on-surface-variant">
+              Integrated Gradients attribution reveals which climate, catchment, and upstream variables drove the Week 7 inflow surge versus dampening baseline discharge.
+            </p>
+</div>
+<!-- Crisp Badges Legend -->
+<div class="flex items-center gap-4 shrink-0 font-mono-data text-xs">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-[#11171d] border border-[#223042] hover:border-primary/50 transition-colors cursor-default">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary shadow-[0_0_6px_#00e5ff]"></span>
+<span class="text-on-surface font-medium">Pushes prediction higher (+)</span>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-[#11171d] border border-[#223042] hover:border-amber-accent/50 transition-colors cursor-default">
+<span class="w-2.5 h-2.5 rounded-sm bg-amber-accent shadow-[0_0_6px_#ff9f43]"></span>
+<span class="text-on-surface font-medium">Pushes prediction lower (-)</span>
+</div>
+</div>
+</div>
+<!-- 2-Column Balanced Container: Diverging Chart + Prediction Takeaway Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"><!-- Main Horizontal Diverging Attribution Chart (Col 1-8) --><div class="lg:col-span-8 bg-[#0c1014] border border-[#223042]/70 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm relative group/chart"><!-- Dynamic attribution floating tooltip indicator --><div class="pointer-events-none opacity-0 absolute top-3 right-6 z-20 transition-all duration-300 transform -translate-y-1 bg-[#161e26] border border-primary/40 text-on-surface text-[11px] font-mono-data px-3 py-1.5 rounded shadow-[0_0_12px_rgba(0,0,0,0.6)] flex items-center gap-2" id="attribution-tooltip"><span class="w-1.5 h-1.5 rounded-full bg-primary" id="tooltip-dot"></span><span id="tooltip-text">Hover variable for precise gradients</span></div><div class="flex items-center justify-between border-b border-[#223042]/50 pb-3 text-xs font-mono-data text-on-surface-variant"><span class="text-on-surface-variant font-medium tracking-wide uppercase text-[11px]">VARIABLE ATTRIBUTION SPECTRUM</span><span class="text-primary flex items-center gap-1.5 text-[11px]"><span class="w-1 h-1 rounded-full bg-primary"></span>50-step Gauss-Legendre Quadrature</span></div><!-- Zero Axis Reference Ticks Header --><div class="relative w-full pt-1 pb-2"><div class="grid grid-cols-4 text-center font-mono-data text-[11px] text-on-surface-variant/80 pl-48 sm:pl-56"><span class="text-left font-mono-data">-0.40</span><span class="text-center pl-4 font-mono-data">-0.20</span><span class="text-center font-semibold text-primary font-mono-data">0.00 (Baseline)</span><span class="text-right pr-6 font-mono-data">+0.20</span></div></div><!-- Diverging Bars Spectrum Container --><div class="flex flex-col gap-4 relative py-1" id="features-container"><!-- Central 0.00 Baseline Axis Line --><div class="absolute inset-y-0 left-[calc(12rem+((100%-12rem)*0.5))] sm:left-[calc(14rem+((100%-14rem)*0.5))] -ml-px w-[1.5px] bg-[#223042] z-0"></div><!-- Feature 1: IOD --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Indian Ocean Dipole (+0.38) · Drivers: 41% mass · Dominant surge driver" data-feature="iod" data-rank="1" data-val="+0.38"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface font-medium group-hover/row:text-primary transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Indian Ocean Dipole (IOD / DMI)</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex justify-end"></div><div class="w-1/2 flex items-center pl-1.5"><div class="feature-bar-positive h-6 rounded-r shimmer-active flex items-center justify-between px-2.5 text-[10px] font-mono-data text-[#002020] font-semibold group-hover/row:brightness-125 group-hover/row:scale-y-110 shadow-[0_0_12px_rgba(0,229,255,0.4)]" data-target-width="95%" style="width: 95%;"><span class="truncate font-bold">Surge Driver</span><span class="font-bold pl-2">+0.38</span></div></div></div></div><!-- Feature 2: Basin Orographic Precipitation --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Orographic Precip (+0.24) · Western Ghats Ridge crest" data-feature="orographic" data-rank="2" data-val="+0.24"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-on-surface transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Basin Orographic Precip.</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex justify-end"></div><div class="w-1/2 flex items-center pl-1.5"><div class="feature-bar-positive h-6 rounded-r bg-primary/80 flex items-center justify-between px-2.5 text-[10px] font-mono-data text-[#002020] font-semibold group-hover/row:brightness-125 group-hover/row:bg-primary group-hover/row:scale-y-110 shadow-[0_0_8px_rgba(0,229,255,0.2)]" data-target-width="60%" style="width: 60%;"><span class="truncate">Ghats Crest</span><span class="font-bold pl-2">+0.24</span></div></div></div></div><!-- Feature 3: Upstream Runoff Flux --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Upstream Runoff Flux (+0.19) · Inflow channel routing" data-feature="runoff" data-rank="3" data-val="+0.19"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-on-surface transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Upstream Runoff Flux</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex justify-end"></div><div class="w-1/2 flex items-center pl-1.5"><div class="feature-bar-positive h-6 rounded-r bg-primary/65 flex items-center justify-between px-2.5 text-[10px] font-mono-data text-[#002020] font-semibold group-hover/row:brightness-125 group-hover/row:bg-primary/90 group-hover/row:scale-y-110" data-target-width="47.5%" style="width: 47.5%;"><span class="truncate">Routing Inflow</span><span class="font-bold pl-2">+0.19</span></div></div></div></div><!-- Feature 4: Catchment Soil Moisture --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Catchment Soil Moisture (+0.14) · Antecedent BFI 78%" data-feature="soil" data-rank="4" data-val="+0.14"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-on-surface transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Catchment Soil Moisture</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex justify-end"></div><div class="w-1/2 flex items-center pl-1.5"><div class="feature-bar-positive h-6 rounded-r bg-primary/50 flex items-center justify-between px-2.5 text-[10px] font-mono-data text-on-surface font-semibold group-hover/row:brightness-125 group-hover/row:bg-primary/80 group-hover/row:text-[#002020] group-hover/row:scale-y-110" data-target-width="35%" style="width: 35%;"><span class="truncate">Antecedent BFI</span><span class="font-bold pl-2">+0.14</span></div></div></div></div><!-- Feature 5: ENSO Niño 3.4 SST Phase (Negative) --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="ENSO Niño 3.4 SST (-0.11) · Thermal deficit restraining surge" data-feature="enso" data-rank="5" data-val="-0.11"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-amber-accent transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-accent opacity-0 group-hover/row:opacity-100 transition-opacity"></span>ENSO Niño 3.4 SST Phase</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex items-center justify-end pr-1.5"><div class="feature-bar-negative h-6 rounded-l bg-amber-accent/80 flex items-center justify-between px-2.5 text-[10px] font-mono-data text-[#2c1500] font-semibold group-hover/row:brightness-125 group-hover/row:bg-amber-accent group-hover/row:scale-y-110 shadow-[0_0_8px_rgba(255,159,67,0.3)]" data-target-width="27.5%" style="width: 27.5%;"><span class="font-bold pr-2">-0.11</span><span class="truncate">Thermal Deficit</span></div></div><div class="w-1/2 flex items-center"></div></div></div><!-- Feature 6: Sub-seasonal Oceanic Index (SOI) (Negative) --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Sub-seasonal Oceanic Index (-0.08) · Secondary dampening" data-feature="soi" data-rank="6" data-val="-0.08"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-amber-accent transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-accent opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Sub-seasonal Oceanic Index (SOI)</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex items-center justify-end pr-1.5"><div class="feature-bar-negative h-6 rounded-l bg-amber-accent/60 flex items-center justify-between px-2.5 text-[10px] font-mono-data text-[#2c1500] font-semibold group-hover/row:brightness-125 group-hover/row:bg-amber-accent/90 group-hover/row:scale-y-110 shadow-[0_0_6px_rgba(255,159,67,0.2)]" data-target-width="20%" style="width: 20%;"><span class="font-bold pr-2">-0.08</span><span class="truncate">Dampening</span></div></div><div class="w-1/2 flex items-center"></div></div></div><!-- Feature 7: Historical Baseflow Yield --><div class="feature-row flex items-center text-xs relative z-10 group/row cursor-pointer py-1.5 px-2 -mx-2 rounded transition-all duration-200 hover:bg-[#161e26]/60" data-desc="Historical Baseflow Yield (+0.05) · Stable groundwater input" data-feature="baseflow" data-rank="7" data-val="+0.05"><div class="w-48 sm:w-56 shrink-0 pr-4 text-right truncate"><span class="font-mono-data text-on-surface-variant group-hover/row:text-on-surface transition-colors flex items-center justify-end gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary opacity-0 group-hover/row:opacity-100 transition-opacity"></span>Historical Baseflow Yield</span></div><div class="flex-1 flex items-center h-7 relative"><div class="w-1/2 flex justify-end"></div><div class="w-1/2 flex items-center pl-1.5"><div class="feature-bar-positive h-6 rounded-r bg-primary/30 flex items-center justify-between px-2 text-[10px] font-mono-data text-on-surface font-semibold group-hover/row:brightness-125 group-hover/row:bg-primary/60 group-hover/row:scale-y-110" data-target-width="12.5%" style="width: 12.5%;"><span class="truncate">Base</span><span class="font-bold pl-1">+0.05</span></div></div></div></div></div><div class="flex items-center justify-between border-t border-[#223042]/50 pt-3 text-[11px] font-mono-data text-on-surface-variant"><span>Attribution sum: Σ = +0.71 net positive tendency</span><span class="text-primary font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Rank 1 Feature: IOD (41% relative driving mass)</span></div></div><!-- Prediction Takeaway Editorial Annotation Panel (Col 9-12) --><div class="lg:col-span-4 bg-[#0c1014] border border-[#223042]/50 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm"><div class="flex flex-col gap-4"><div class="flex items-center justify-between border-b border-[#223042]/50 pb-3"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">insights</span><span class="font-headline-sm text-xs font-semibold text-on-surface tracking-wider uppercase">Prediction Takeaways</span></div><span class="font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider">SYNTHESIS</span></div><div class="flex flex-col divide-y divide-[#223042]/40 text-xs font-body-md leading-relaxed"><!-- Finding 1 --><div class="py-3 flex flex-col gap-1 transition-all duration-200 cursor-pointer group" id="takeaway-climate"><div class="flex items-center gap-2 font-mono-data text-xs text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_#00e5ff]"></span><span>Climate signals increased forecast</span></div><p class="text-on-surface-variant text-[12px] leading-relaxed pl-3.5">Positive IOD anomaly drove active moisture conveyor and regional monsoonal convergence toward the Western Ghats.</p></div><!-- Finding 2 --><div class="py-3 flex flex-col gap-1 transition-all duration-200 cursor-pointer group" id="takeaway-network"><div class="flex items-center gap-2 font-mono-data text-xs text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_#00e5ff]"></span><span>Upstream network contributed positively</span></div><p class="text-on-surface-variant text-[12px] leading-relaxed pl-3.5">High antecedent saturation (78% BFI) and sustained reservoir releases from Koyna and Almatti primed tributary routing channels.</p></div><!-- Finding 3 --><div class="py-3 flex flex-col gap-1 transition-all duration-200 cursor-pointer group" id="takeaway-pacific"><div class="flex items-center gap-2 font-mono-data text-xs text-amber-accent font-medium"><span class="w-1.5 h-1.5 rounded-full bg-amber-accent shadow-[0_0_6px_#ff9f43]"></span><span>Pacific signals moderated the increase</span></div><p class="text-on-surface-variant text-[12px] leading-relaxed pl-3.5">Neutral-to-cool Niño 3.4 restrained extreme surge potential, keeping the predicted hydrograph bounded within normal high-flow percentiles.</p></div></div></div><!-- Callout Metric Footer --><div class="pt-3 border-t border-[#223042]/50 flex items-center justify-between font-mono-data text-[11px]"><span class="text-on-surface-variant/80">Net Inflow Flux Impetus</span><span class="text-primary font-semibold tracking-wide">+1,180 m³/s above normal</span></div></div></div>
+</section>
+<!-- 3. SECONDARY SECTION — WHERE DID THE MODEL LOOK? (Graph Attention) -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#223042] pb-4">
+<div class="flex flex-col gap-1.5 max-w-3xl">
+<div class="flex items-center gap-2 font-mono-data text-xs">
+<span class="text-primary font-medium">02</span>
+<span class="text-on-surface-variant">/</span>
+<span class="text-on-surface-variant uppercase tracking-wider">SPATIAL ATTENTION (WHERE)</span>
+</div>
+<h2 class="font-headline-lg text-2xl md:text-[26px] font-semibold text-on-surface tracking-tight">
+              Where did the network look?
+            </h2>
+<p class="font-body-md text-sm text-on-surface-variant">
+              Graph Attention (GAT) weights show how spatial information flowed through upstream impoundments into Srisailam.
+            </p>
+</div>
+<!-- Attention Magnitude Legend -->
+<div class="flex items-center gap-3 shrink-0 font-mono-data text-xs">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 bg-primary shadow-[0_0_4px_#00e5ff]"></span>
+<span>High (α &gt; 0.25)</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 bg-primary/50"></span>
+<span>Moderate</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 bg-[#25303c]"></span>
+<span>Inactive / Baseline</span>
+</div>
+</div>
+</div>
+<!-- Network Topology Grid (SVG Visualizer + Attention Summary Panel) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"><!-- Left: Large Clean Network SVG Canvas (Col 1-8) --><div class="lg:col-span-8 bg-[#0c1014] border border-[#223042]/70 rounded-md p-6 flex flex-col justify-between relative shadow-sm overflow-hidden min-h-[440px]"><div class="flex items-center justify-between text-xs font-mono-data z-10"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span class="text-on-surface font-medium uppercase tracking-wide">Krishna-Pennar River Cascade Topology</span></div><span class="text-on-surface-variant text-[11px]">GAT Layer-3 Multi-Head Matrix (4 Heads)</span></div><!-- Integrated SVG Topology Graph --><div class="relative w-full h-[340px] my-auto flex items-center justify-center"><svg class="w-full h-full select-none" fill="none" id="network-svg" viewbox="0 0 740 340" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-high" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="22" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff"></path></marker><marker id="arrow-med" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="20" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff" opacity="0.65"></path></marker><marker id="arrow-dim" markerheight="4" markerwidth="4" orient="auto-start-reverse" refx="18" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#223042"></path></marker></defs><!-- Dim/Inactive Topology Connections --><path d="M 100 60 L 230 75" marker-end="url(#arrow-dim)" opacity="0.5" stroke="#223042" stroke-dasharray="3 3" stroke-width="1.2"></path><path d="M 100 60 L 150 195" marker-end="url(#arrow-dim)" opacity="0.5" stroke="#223042" stroke-dasharray="3 3" stroke-width="1.2"></path><path d="M 230 75 L 350 65" marker-end="url(#arrow-dim)" opacity="0.5" stroke="#223042" stroke-dasharray="3 3" stroke-width="1.2"></path><path d="M 500 270 L 630 280" marker-end="url(#arrow-dim)" opacity="0.5" stroke="#223042" stroke-width="1.2"></path><path d="M 260 275 L 360 250" marker-end="url(#arrow-dim)" opacity="0.5" stroke="#223042" stroke-width="1.2"></path><!-- ACTIVE GAT ATTENTION EDGES TO SRISAILAM (Target R01 at [470, 170]) --><!-- Edge 1: Koyna (R05: [150, 195]) -> Srisailam (R01: [470, 170]) α = 0.34 --><g class="cursor-pointer group/edge" data-node="koyna" id="edge-koyna"><path class="svg-edge-path" d="M 150 195 Q 295 125 470 170" marker-end="url(#arrow-high)" opacity="0.9" stroke="#00e5ff" stroke-width="3.5"></path><path class="animate-stream-fast" d="M 150 195 Q 295 125 470 170" opacity="0.75" stroke="#ffffff" stroke-width="1.8"></path><rect class="transition-all" fill="#0a0f13" height="18" id="badge-rect-koyna" rx="2" stroke="#00e5ff" stroke-width="0.8" width="62" x="270" y="115"></rect><text fill="#00e5ff" font-family="Geist" font-size="10" font-weight="600" text-anchor="middle" x="301" y="128">α = 0.34</text></g><!-- Edge 2: Ujjani (R04: [230, 75]) -> Srisailam (R01: [470, 170]) α = 0.28 --><g class="cursor-pointer group/edge" data-node="ujjani" id="edge-ujjani"><path class="svg-edge-path" d="M 230 75 Q 350 100 470 170" marker-end="url(#arrow-high)" opacity="0.85" stroke="#00e5ff" stroke-width="2.8"></path><path class="animate-stream-med" d="M 230 75 Q 350 100 470 170" opacity="0.6" stroke="#ffffff" stroke-width="1.5"></path><rect class="transition-all" fill="#0a0f13" height="18" id="badge-rect-ujjani" rx="2" stroke="#00e5ff" stroke-width="0.8" width="62" x="330" y="75"></rect><text fill="#00e5ff" font-family="Geist" font-size="10" font-weight="600" text-anchor="middle" x="361" y="88">α = 0.28</text></g><!-- Edge 3: Almatti (R03: [230, 190]) -> Srisailam (R01: [470, 170]) α = 0.21 --><g class="cursor-pointer group/edge" data-node="almatti" id="edge-almatti"><path class="svg-edge-path" d="M 230 190 L 470 170" marker-end="url(#arrow-med)" opacity="0.75" stroke="#00e5ff" stroke-width="2.2"></path><path class="animate-stream-slow" d="M 230 190 L 470 170" opacity="0.65" stroke="#7bd0ff" stroke-width="1.2"></path><rect class="transition-all" fill="#0a0f13" height="18" id="badge-rect-almatti" rx="2" stroke="#223042" width="60" x="320" y="185"></rect><text fill="#7bd0ff" font-family="Geist" font-size="10" font-weight="600" text-anchor="middle" x="350" y="198">α = 0.21</text></g><!-- Edge 4: Tungabhadra (R06: [360, 250]) -> Srisailam (R01: [470, 170]) α = 0.11 --><g class="cursor-pointer group/edge" data-node="tungabhadra" id="edge-tungabhadra"><path class="svg-edge-path" d="M 360 250 L 470 170" marker-end="url(#arrow-med)" opacity="0.5" stroke="#00e5ff" stroke-width="1.4"></path><path class="animate-stream-slow" d="M 360 250 L 470 170" opacity="0.45" stroke="#7bd0ff" stroke-width="1"></path><rect class="transition-all" fill="#0a0f13" height="18" id="badge-rect-tungabhadra" rx="2" stroke="#223042" width="56" x="415" y="222"></rect><text fill="#7bd0ff" font-family="Geist" font-size="10" text-anchor="middle" x="443" y="235">α = 0.11</text></g><!-- Downstream Discharge Edge: Srisailam (R01) -> Nagarjuna Sagar (R02: [630, 170]) --><g class="cursor-pointer" data-node="nagarjunasagar" id="edge-nagarjuna"><path d="M 470 170 L 630 170" opacity="0.5" stroke="#859493" stroke-dasharray="4 4" stroke-width="1.5"></path><text fill="#859493" font-family="Geist" font-size="9" text-anchor="middle" x="550" y="160">Discharge Routing</text></g><!-- INACTIVE / DISTANT NODES (Visually muted) --><g class="svg-node cursor-pointer" data-node="ukai" data-title="Ukai (R10) · Tapi Basin (Inactive)" id="node-ukai" transform="translate(100, 60)"><circle class="hover:stroke-primary hover:fill-[#003737] transition-all" cx="0" cy="0" fill="#11171d" r="5.5" stroke="#223042" stroke-width="1"></circle><text fill="#859493" font-family="Geist" font-size="8.5" opacity="0.7" text-anchor="middle" y="18">Ukai (R10)</text></g><g class="svg-node cursor-pointer" data-node="jayakwadi" data-title="Jayakwadi (R07) · Upper Godavari (Inactive)" id="node-jayakwadi" transform="translate(350, 65)"><circle class="hover:stroke-primary hover:fill-[#003737] transition-all" cx="0" cy="0" fill="#11171d" r="5.5" stroke="#223042" stroke-width="1"></circle><text fill="#859493" font-family="Geist" font-size="8.5" opacity="0.7" text-anchor="middle" y="18">Jayakwadi (R07)</text></g><g class="svg-node cursor-pointer" data-node="krs" data-title="KRS (R08) · Cauvery Cascade (Baseline)" id="node-krs" transform="translate(260, 275)"><circle #003737"="" class="hover:stroke-primary hover:fill=" cx="0" cy="0" fill="#11171d" r="5.5" stroke="#223042" stroke-width="1" transition-all"=""></circle><text fill="#859493" font-family="Geist" font-size="8.5" opacity="0.7" text-anchor="middle" y="18">KRS (R08)</text></g><g class="svg-node cursor-pointer" data-node="mettur" data-title="Mettur (R09) · Salem District (Baseline)" id="node-mettur" transform="translate(500, 270)"><circle #003737"="" class="hover:stroke-primary hover:fill=" cx="0" cy="0" fill="#11171d" r="5.5" stroke="#223042" stroke-width="1" transition-all"=""></circle><text fill="#859493" font-family="Geist" font-size="8.5" opacity="0.7" text-anchor="middle" y="18">Mettur (R09)</text></g><g class="svg-node cursor-pointer" data-node="nagarjunasagar" data-title="Nagarjuna Sagar (R02) · Downstream Recipient" id="node-nagarjuna" transform="translate(630, 170)"><circle #003737"="" class="hover:stroke-primary hover:fill=" cx="0" cy="0" fill="#11171d" r="7" stroke="#859493" stroke-width="1.2" transition-all"=""></circle><text fill="#e0e3e8" font-family="Geist" font-size="9.5" font-weight="500" text-anchor="middle" y="19">Nagarjuna Sagar (R02)</text><text fill="#859493" font-family="Geist" font-size="8" opacity="0.7" text-anchor="middle" y="29">Downstream Recipient</text></g><!-- ACTIVE UPSTREAM NODES --><g class="svg-node cursor-pointer" data-node="koyna" id="node-koyna" transform="translate(150, 195)"><circle class="shadow-[0_0_10px_#00e5ff]" cx="0" cy="0" fill="#003737" r="13" stroke="#00e5ff" stroke-width="2"></circle><text fill="#00e5ff" font-family="Geist" font-size="9" font-weight="600" text-anchor="middle" y="3.5">R05</text><text fill="#e0e3e8" font-family="Geist" font-size="11" font-weight="500" text-anchor="middle" y="25">Koyna</text></g><g class="svg-node cursor-pointer" data-node="ujjani" id="node-ujjani" transform="translate(230, 75)"><circle cx="0" cy="0" fill="#003737" r="11" stroke="#00e5ff" stroke-width="1.8"></circle><text fill="#00e5ff" font-family="Geist" font-size="9" font-weight="600" text-anchor="middle" y="3.5">R04</text><text fill="#e0e3e8" font-family="Geist" font-size="11" font-weight="500" text-anchor="middle" y="23">Ujjani</text></g><g class="svg-node cursor-pointer" data-node="almatti" id="node-almatti" transform="translate(230, 190)"><circle cx="0" cy="0" fill="#003737" r="10" stroke="#7bd0ff" stroke-width="1.5"></circle><text fill="#7bd0ff" font-family="Geist" font-size="8.5" font-weight="600" text-anchor="middle" y="3">R03</text><text fill="#e0e3e8" font-family="Geist" font-size="10.5" font-weight="500" text-anchor="middle" y="22">Almatti</text></g><g class="svg-node cursor-pointer" data-node="tungabhadra" id="node-tungabhadra" transform="translate(360, 250)"><circle cx="0" cy="0" fill="#161e26" r="9" stroke="#7bd0ff" stroke-width="1.2"></circle><text fill="#7bd0ff" font-family="Geist" font-size="8" font-weight="500" text-anchor="middle" y="3">R06</text><text fill="#93a3b0" font-family="Geist" font-size="10" text-anchor="middle" y="21">Tungabhadra</text></g><!-- TARGET CENTRAL NODE: Srisailam (R01) with Sonar Beacon Pulse --><g class="svg-node cursor-pointer" data-node="srisailam" id="node-srisailam" transform="translate(470, 170)"><circle class="beacon-ring-1" cx="0" cy="0" fill="none" r="20" stroke="#00e5ff" stroke-width="1.2"></circle><circle class="beacon-ring-2" cx="0" cy="0" fill="none" r="20" stroke="#00e5ff" stroke-width="0.8"></circle><circle class="animate-ping" cx="0" cy="0" fill="none" opacity="0.3" r="28" stroke="#00e5ff" stroke-width="1"></circle><circle class="shadow-[0_0_20px_#00e5ff]" cx="0" cy="0" fill="#003737" r="18" stroke="#00e5ff" stroke-width="2.5"></circle><circle class="shadow-[0_0_8px_#00e5ff]" cx="0" cy="0" fill="#00e5ff" r="6"></circle><text fill="#002020" font-family="Geist" font-size="8.5" font-weight="700" text-anchor="middle" y="3.5">R01</text><rect fill="#0a0f13" height="20" rx="3" stroke="#00e5ff" stroke-width="1" width="108" x="-54" y="26"></rect><text fill="#00e5ff" font-family="Geist" font-size="10.5" font-weight="600" text-anchor="middle" y="40">TARGET: Srisailam</text></g></svg></div><div class="flex items-center justify-between border-t border-[#223042]/50 pt-3 text-[11px] font-mono-data text-on-surface-variant"><span id="network-topology-status">Dynamic Adjacency Graph · 10 Vertices · Directed Physical Fluvial Routing</span><span class="text-primary font-medium">83% Upstream Cascade Concentration</span></div></div><!-- Right: Attention Summary Panel (Col 9-12) --><div class="lg:col-span-4 bg-[#0c1014] border border-[#223042]/50 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm"><div class="flex flex-col gap-4"><div class="flex items-center justify-between border-b border-[#223042]/50 pb-3"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">hub</span><span class="font-headline-sm text-xs font-semibold text-on-surface tracking-wider uppercase">Attention Summary</span></div><span class="font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider">SPATIAL FLUX</span></div><!-- Sleek Ranked Breakdown Rows --><div class="flex flex-col divide-y divide-[#223042]/40 font-body-md text-xs" id="attention-summary-cards"><!-- Highest Attention Node --><div class="py-3 flex flex-col gap-1.5 transition-all duration-200 cursor-pointer group" id="summary-koyna"><div class="flex items-center justify-between"><span class="font-mono-data text-xs text-on-surface font-semibold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_#00e5ff]"></span>Highest-attention: Koyna (R05)</span><span class="font-mono-data text-xs text-primary font-bold">α = 0.34</span></div><div class="w-full bg-[#1c2024] h-1 rounded overflow-hidden"><div class="bg-primary h-full shadow-[0_0_8px_#00e5ff]" style="width: 34%;"></div></div><span class="text-[11px] font-mono-data text-on-surface-variant">14-day hydraulic travel time · Ghats crest outflow</span></div><!-- Second Highest Contributor --><div class="py-3 flex flex-col gap-1.5 transition-all duration-200 cursor-pointer group" id="summary-ujjani"><div class="flex items-center justify-between"><span class="font-mono-data text-xs text-on-surface font-semibold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary/70"></span>Second-highest: Ujjani (R04)</span><span class="font-mono-data text-xs text-primary font-bold">α = 0.28</span></div><div class="w-full bg-[#1c2024] h-1 rounded overflow-hidden"><div class="bg-primary/80 h-full" style="width: 28%;"></div></div><span class="text-[11px] font-mono-data text-on-surface-variant">10-day delayed routing · Bhima sub-basin transfer</span></div><!-- Dominant Pathway Card --><div class="py-3 flex flex-col gap-1 transition-all duration-200 cursor-pointer group" id="summary-pathway"><span class="font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider">Dominant Pathway</span><p class="text-xs text-on-surface font-medium">Upper Krishna Western Ghats Cascade</p><p class="text-[11px] font-mono-data text-primary">Accounts for 83% of total network mass</p></div></div></div><!-- Mathematical Conservation Metric Strip --><div class="pt-3 border-t border-[#223042]/50 flex flex-col gap-1.5 font-mono-data text-[11px]"><div class="flex items-center justify-between"><span class="text-on-surface-variant">Attention Conservation:</span><span class="text-primary font-medium">99.8% (Σα = 1.00)</span></div><div class="flex items-center justify-between"><span class="text-on-surface-variant">Physical Constraint:</span><span class="text-on-surface">Mass-conserving Softmax</span></div></div></div></div>
+</section>
+<!-- 4. MODEL REASONING — HOW TO READ THIS EXPLANATION -->
+<section class="flex flex-col gap-6">
+<div class="flex flex-col gap-1.5 border-b border-[#223042] pb-4">
+<div class="flex items-center gap-2 font-mono-data text-xs">
+<span class="text-primary font-medium">03</span>
+<span class="text-on-surface-variant">/</span>
+<span class="text-on-surface-variant uppercase tracking-wider">INTERPRETABILITY FRAMEWORK</span>
+</div>
+<h2 class="font-headline-lg text-2xl md:text-[26px] font-semibold text-on-surface tracking-tight">
+            How to read this explanation
+          </h2>
+<p class="font-body-md text-sm text-on-surface-variant max-w-2xl">
+            A three-tier breakdown of the physical and algorithmic drivers behind Srisailam's inflow prediction.
+          </p>
+</div>
+<!-- Exactly Three Clean Cards in a 3-Column Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Card 1: FEATURES --><div class="group/card bg-[#0c1014] border border-[#223042]/60 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"><div class="flex flex-col gap-3.5"><div class="flex items-center justify-between"><span class="font-mono-data text-[11px] text-primary font-semibold tracking-wider uppercase">STAGE 01 · FEATURES</span><span class="material-symbols-outlined text-primary/80 text-[20px] group-hover/card:rotate-45 group-hover/card:scale-110 transition-transform duration-300">tune</span></div><h3 class="font-headline-sm text-base font-semibold text-on-surface group-hover/card:text-primary transition-colors">What signals mattered?</h3><p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">Climate forcings (IOD) and catchment soil saturation provide the fundamental volume baseline for the inflow anomaly.</p></div><div class="pt-3 border-t border-[#223042]/50 font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider flex items-center justify-between"><span>Global &amp; Regional Drivers</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span></div></div><!-- Card 2: SPATIAL --><div class="group/card bg-[#0c1014] border border-[#223042]/60 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"><div class="flex flex-col gap-3.5"><div class="flex items-center justify-between"><span class="font-mono-data text-[11px] text-primary font-semibold tracking-wider uppercase">STAGE 02 · SPATIAL</span><span class="material-symbols-outlined text-primary/80 text-[20px] group-hover/card:rotate-90 group-hover/card:scale-110 transition-transform duration-300">hub</span></div><h3 class="font-headline-sm text-base font-semibold text-on-surface group-hover/card:text-primary transition-colors">Where did information flow?</h3><p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">GAT graph attention routes upstream hydraulic releases from Koyna and Ujjani along the Krishna river cascade.</p></div><div class="pt-3 border-t border-[#223042]/50 font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider flex items-center justify-between"><span>Directed Topology Routing</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span></div></div><!-- Card 3: TEMPORAL --><div class="group/card bg-[#0c1014] border border-[#223042]/60 rounded-md p-6 flex flex-col justify-between gap-6 shadow-sm hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"><div class="flex flex-col gap-3.5"><div class="flex items-center justify-between"><span class="font-mono-data text-[11px] text-primary font-semibold tracking-wider uppercase">STAGE 03 · TEMPORAL</span><span class="material-symbols-outlined text-primary/80 text-[20px] group-hover/card:scale-110 transition-transform duration-300">schedule</span></div><h3 class="font-headline-sm text-base font-semibold text-on-surface group-hover/card:text-primary transition-colors">What recent patterns mattered?</h3><p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">Lagged hydrograph response integrates a 3-week travel time from peak Western Ghats precipitation to Srisailam reservoir arrival.</p></div><div class="pt-3 border-t border-[#223042]/50 font-mono-data text-[10px] text-on-surface-variant uppercase tracking-wider flex items-center justify-between"><span>Hydrodynamic Lag Mechanics</span><span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover/card:opacity-100 transition-opacity">arrow_forward</span></div></div></div>
+</section>
+<!-- 5. FINAL TAKEAWAY / TRANSITION -->
+<section class="w-full bg-[#0c1014] border border-[#223042]/70 rounded-md p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md mb-6 hover:border-[#223042] transition-colors relative overflow-hidden"><div class="flex flex-col gap-2 max-w-2xl text-center md:text-left relative z-10"><div class="flex items-center justify-center md:justify-start gap-2 font-mono-data text-xs text-primary uppercase tracking-widest"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>NEXT ACTION</span></div><h2 class="font-headline-md text-2xl font-semibold text-on-surface tracking-tight">See the prediction behind the explanation.</h2><p class="font-body-md text-sm text-on-surface-variant">Move from attribution to the full probabilistic forecast. Examine quantile uncertainty envelopes and operational storage baselines.</p></div><div class="flex flex-wrap items-center gap-4 shrink-0 relative z-10"><a class="group/net px-3.5 py-2.5 rounded font-mono-data text-xs uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5 border border-transparent hover:border-[#223042] hover:bg-[#161e26]" data-path="network" href="network.html"><span>Explore Network</span><span class="material-symbols-outlined text-[16px] group-hover/net:translate-x-0.5 group-hover/net:-translate-y-0.5 transition-transform duration-200">arrow_outward</span></a><a class="group/cta btn-breathe-glow px-5 py-2.5 rounded bg-primary text-[#002020] font-headline-sm text-sm font-semibold tracking-wide hover:brightness-110 hover:shadow-[0_0_24px_rgba(0,229,255,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2" data-path="forecasts" href="forecast.html"><span>View 12-Week Forecast</span><span class="material-symbols-outlined text-[18px] group-hover/cta:translate-x-1 transition-transform duration-200">arrow_forward</span></a></div></section>
+</div>
+</main>
+<!-- SITE FOOTER -->
+<footer class="w-full bg-[#070b0e] border-t border-[#223042]/70 mt-auto">
+<div class="w-full max-w-[1400px] mx-auto px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4 font-mono-data text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Earth RES-09 Observation Mesh | Graph Neural Spatial Engine v3.4</span>
+</div>
+<div>
+<span>© 2026 GNN-ReservoirNet Intelligence Labs. All rights reserved.</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Controller Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initial Bar Staggered Reveal Animation
+    const bars = document.querySelectorAll('.feature-bar-positive, .feature-bar-negative');
+    bars.forEach((bar, idx) => {
+      const target = bar.getAttribute('data-target-width');
+      setTimeout(() => {
+        bar.style.width = target;
+      }, 100 + (idx * 85));
+    });
+
+    // 2. Feature Attribution Hover Interactions & Takeaway Cross-linking
+    const tooltip = document.getElementById('attribution-tooltip');
+    const tooltipText = document.getElementById('tooltip-text');
+    const tooltipDot = document.getElementById('tooltip-dot');
+
+    const takeawayClimate = document.getElementById('takeaway-climate');
+    const takeawayNetwork = document.getElementById('takeaway-network');
+    const takeawayPacific = document.getElementById('takeaway-pacific');
+
+    const featureRows = document.querySelectorAll('.feature-row');
+    featureRows.forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        const feature = row.getAttribute('data-feature');
+        const desc = row.getAttribute('data-desc');
+        const isNegative = feature === 'enso' || feature === 'soi';
+
+        tooltipText.textContent = desc;
+        tooltipDot.className = `w-1.5 h-1.5 rounded-full ${isNegative ? 'bg-amber-accent' : 'bg-primary'}`;
+        tooltip.classList.remove('opacity-0', '-translate-y-1');
+        tooltip.classList.add('opacity-100', 'translate-y-0');
+
+        // Cross-highlight corresponding takeaway card
+        if (feature === 'iod' || feature === 'orographic') {
+          takeawayClimate?.classList.add('card-highlight-active');
+        } else if (feature === 'runoff' || feature === 'soil' || feature === 'baseflow') {
+          takeawayNetwork?.classList.add('card-highlight-active');
+        } else if (feature === 'enso' || feature === 'soi') {
+          takeawayPacific?.classList.add('card-highlight-amber');
+        }
+      });
+
+      row.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('opacity-100', 'translate-y-0');
+        tooltip.classList.add('opacity-0', '-translate-y-1');
+
+        takeawayClimate?.classList.remove('card-highlight-active');
+        takeawayNetwork?.classList.remove('card-highlight-active');
+        takeawayPacific?.classList.remove('card-highlight-amber');
+      });
+    });
+
+    // 3. Topology Network Interactivity
+    const summaryKoyna = document.getElementById('summary-koyna');
+    const summaryUjjani = document.getElementById('summary-ujjani');
+    const summaryPathway = document.getElementById('summary-pathway');
+    const topologyStatus = document.getElementById('network-topology-status');
+
+    const nodeMetadata = {
+      koyna: {
+        name: 'Koyna (R05)',
+        alpha: '0.34',
+        details: 'Ghats crest outflow · 14-day travel time · Primary mass supplier',
+        card: summaryKoyna
+      },
+      ujjani: {
+        name: 'Ujjani (R04)',
+        alpha: '0.28',
+        details: 'Bhima sub-basin transfer · 10-day travel time · Sustained plateau surge',
+        card: summaryUjjani
+      },
+      almatti: {
+        name: 'Almatti (R03)',
+        alpha: '0.21',
+        details: 'Middle Krishna transfer · 7-day hydro travel time',
+        card: summaryPathway
+      },
+      tungabhadra: {
+        name: 'Tungabhadra (R06)',
+        alpha: '0.11',
+        details: 'Southern tributary confluence · 5-day hydro lag',
+        card: summaryPathway
+      },
+      srisailam: {
+        name: 'Srisailam (R01)',
+        alpha: 'Target Sink',
+        details: 'Predicted reservoir receptor · Multi-head GAT attention sink',
+        card: null
+      },
+      nagarjunasagar: {
+        name: 'Nagarjuna Sagar (R02)',
+        alpha: 'Downstream',
+        details: 'Recipient reservoir receiving overflow release',
+        card: null
+      },
+      ukai: { name: 'Ukai (R10)', alpha: '0.00', details: 'Tapi Basin · Disconnected from Krishna cascade', card: null },
+      jayakwadi: { name: 'Jayakwadi (R07)', alpha: '0.00', details: 'Godavari Basin · Baseline passive monitoring', card: null },
+      krs: { name: 'KRS (R08)', alpha: '0.00', details: 'Cauvery Basin · Outside active routing matrix', card: null },
+      mettur: { name: 'Mettur (R09)', alpha: '0.00', details: 'Cauvery Basin · Disconnected downstream basin', card: null }
+    };
+
+    function highlightNode(nodeKey) {
+      const meta = nodeMetadata[nodeKey];
+      if (!meta) return;
+
+      if (meta.card) {
+        meta.card.classList.add('card-highlight-active');
+      }
+      topologyStatus.innerHTML = `<span class="text-primary font-semibold">${meta.name}</span>: ${meta.details} <span class="text-primary">(${meta.alpha.startsWith('0') ? 'α = ' + meta.alpha : meta.alpha})</span>`;
+    }
+
+    function resetNodeHighlight(nodeKey) {
+      const meta = nodeMetadata[nodeKey];
+      if (meta && meta.card) {
+        meta.card.classList.remove('card-highlight-active');
+      }
+      topologyStatus.textContent = 'Dynamic Adjacency Graph · 10 Vertices · Directed Physical Fluvial Routing';
+    }
+
+    // Attach listeners to SVG nodes
+    const svgNodes = document.querySelectorAll('.svg-node, .group\\/edge');
+    svgNodes.forEach(el => {
+      const nodeKey = el.getAttribute('data-node');
+      if (!nodeKey) return;
+
+      el.addEventListener('mouseenter', () => highlightNode(nodeKey));
+      el.addEventListener('mouseleave', () => resetNodeHighlight(nodeKey));
+    });
+
+    // Summary cards hover back onto SVG
+    if (summaryKoyna) {
+      summaryKoyna.addEventListener('mouseenter', () => {
+        document.getElementById('node-koyna')?.classList.add('scale-125');
+        document.getElementById('edge-koyna')?.querySelector('.svg-edge-path')?.setAttribute('stroke-width', '5');
+      });
+      summaryKoyna.addEventListener('mouseleave', () => {
+        document.getElementById('node-koyna')?.classList.remove('scale-125');
+        document.getElementById('edge-koyna')?.querySelector('.svg-edge-path')?.setAttribute('stroke-width', '3.5');
+      });
+    }
+
+    if (summaryUjjani) {
+      summaryUjjani.addEventListener('mouseenter', () => {
+        document.getElementById('node-ujjani')?.classList.add('scale-125');
+        document.getElementById('edge-ujjani')?.querySelector('.svg-edge-path')?.setAttribute('stroke-width', '4.5');
+      });
+      summaryUjjani.addEventListener('mouseleave', () => {
+        document.getElementById('node-ujjani')?.classList.remove('scale-125');
+        document.getElementById('edge-ujjani')?.querySelector('.svg-edge-path')?.setAttribute('stroke-width', '2.8');
+      });
+    }
+  });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("page-transition-enter");
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.body.classList.remove("page-transition-enter");
+                document.body.classList.add("page-transition-active");
+            });
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') && (link.getAttribute('href').endsWith('.html') || link.getAttribute('href').endsWith('.txt'))) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href');
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 300);
+                });
+            }
+        });
+    });
+</script>
+<script src="api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const explain = await APIService.getExplain();
+    if (!explain) return;
+
+    // Feature Importance Mapping
+    const fMap = {
+        'iod': explain.feature_importance?.climate_features?.IOD,
+        'enso': explain.feature_importance?.climate_features?.NINO34,
+        'soi': explain.feature_importance?.climate_features?.SOI,
+        'runoff': explain.feature_importance?.node_features?.['Runoff & Land'],
+        'soil': explain.feature_importance?.node_features?.Hydrology
+    };
+
+    document.querySelectorAll('.feature-row').forEach(row => {
+        const f = row.getAttribute('data-feature');
+        const val = fMap[f];
+        
+        if (val !== undefined) {
+            const isPos = val >= 0;
+            const textVal = (isPos ? '+' : '') + val.toFixed(2);
+            row.setAttribute('data-val', textVal);
+            
+            const numSpan = row.querySelector('.font-bold.pl-2') || row.querySelector('.font-bold.pr-2') || row.querySelector('.font-bold.pl-1');
+            if (numSpan) numSpan.textContent = textVal;
+            
+            const bar = row.querySelector('.feature-bar-positive') || row.querySelector('.feature-bar-negative');
+            if (bar) {
+                // Scale width logically based on magnitude
+                const widthPct = Math.min(100, Math.max(5, Math.abs(val) * 80)) + '%';
+                bar.style.width = widthPct;
+                bar.setAttribute('data-target-width', widthPct);
+            }
+        } else {
+            console.warn(`Mismatch: Backend did not return a feature matching UI element '${f}'`);
+        }
+    });
+
+    // Spatial Attention Mapping
+    if (explain.spatial_attention) {
+        const nodeIdxMap = {
+            'nagarjunasagar': 0, 'srisailam': 1, 'almatti': 2, 'tungabhadra': 3,
+            'mettur': 4, 'krs': 5, 'jayakwadi': 6, 'ujjani': 7, 'ukai': 9
+        };
+        
+        const attScores = {};
+        for (const [key, val] of Object.entries(explain.spatial_attention)) {
+            const [src, dst] = key.split('_');
+            attScores[src] = (attScores[src] || 0) + val;
+        }
+
+        for (const [uiKey, idx] of Object.entries(nodeIdxMap)) {
+            const score = attScores[idx] || 0;
+            
+            const edgeText = document.querySelector(`#edge-${uiKey} text`);
+            if (edgeText) {
+                edgeText.textContent = `α = ${score.toFixed(2)}`;
+            }
+            
+            const summaryCard = document.getElementById(`summary-${uiKey}`);
+            if (summaryCard) {
+                const alphaSpan = summaryCard.querySelector('.font-bold');
+                if (alphaSpan) alphaSpan.textContent = `α = ${score.toFixed(2)}`;
+                
+                const barInner = summaryCard.querySelector('div[style*="width"]');
+                if (barInner) barInner.style.width = Math.min(100, score * 100) + '%';
+            }
+        }
+        console.warn(`Mismatch: 'koyna' exists in UI but is not present in the backend index mapping.`);
+    }
+});
+</script>
+</body></html>

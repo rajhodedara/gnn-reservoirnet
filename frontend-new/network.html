@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        .page-transition-active {
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-transition-exit {
+            transition: opacity 300ms ease-in, transform 300ms ease-in;
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        .page-transition-active {
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-transition-exit {
+            transition: opacity 300ms ease-in, transform 300ms ease-in;
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+        @keyframes gnn-flow {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+        .edge-path {
+            animation: gnn-flow 1.5s linear infinite;
+        }
+        .edge-path:hover {
+            stroke-width: 4 !important;
+            opacity: 1 !important;
+            animation: gnn-flow 0.5s linear infinite;
+            filter: url(#glow-cyan);
+        }
+        /* Make basins feel more like neural connections */
+        .basin-veins path {
+            animation: gnn-flow 6s linear infinite reverse;
+            stroke-dasharray: 4 6;
+        }
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#141313",
+                "surface": "#141313",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container-low": "#1c1b1b",
+                "surface-container": "#201f1f",
+                "surface-container-high": "#2a2a2a",
+                "surface-container-highest": "#353434",
+                "surface-bright": "#3a3939",
+                "surface-variant": "#353434",
+                "surface-tint": "#c6c6c7",
+                "primary": "#ffffff",
+                "on-primary": "#2f3131",
+                "primary-container": "#e2e2e2",
+                "on-primary-container": "#636565",
+                "secondary": "#c7c6c6",
+                "on-secondary": "#2f3131",
+                "secondary-container": "#484949",
+                "on-secondary-container": "#b8b8b8",
+                "outline": "#8e9192",
+                "outline-variant": "#444748",
+                "on-background": "#e5e2e1",
+                "on-surface": "#e5e2e1",
+                "on-surface-variant": "#c4c7c8",
+                "inverse-surface": "#e5e2e1",
+                "inverse-on-surface": "#313030",
+                "accent": "#4dd0e1",
+                "accent-secondary": "#7bd0ff",
+                "success": "#4caf50",
+                "error": "#ffb4ab"
+        },
+        "fontFamily": {
+                "sans": ["Manrope", "sans-serif"],
+                "serif": ["Noto Serif", "serif"],
+                "body-sm": ["Manrope", "sans-serif"],
+                "body-md": ["Manrope", "sans-serif"],
+                "body-lg": ["Manrope", "sans-serif"],
+                "label-sm": ["Manrope", "sans-serif"],
+                "label-md": ["Manrope", "sans-serif"],
+                "headline-sm": ["Noto Serif", "serif"],
+                "headline-md": ["Noto Serif", "serif"],
+                "headline-lg": ["Noto Serif", "serif"],
+                "display-lg": ["Noto Serif", "serif"],
+                "mono-data": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
+        },
+        "spacing": {
+                "unit": "8px",
+                "container-max": "1200px",
+                "margin-mobile": "20px",
+                "gutter": "32px",
+                "section-gap": "120px",
+                "gutter-desktop": "32px",
+                "space-xs": "4px",
+                "space-sm": "8px",
+                "space-md": "16px",
+                "space-lg": "24px",
+                "space-xl": "48px"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        }
+      }
+    }
+  }
+</script></head><body class="bg-surface font-body-md text-accent antialiased"><nav class="bg-surface/85 backdrop-blur-xl border-b border-outline-variant w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1200px] mx-auto">
+<div class="flex items-center gap-2 shrink-0">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <div class="flex flex-col">
+        <span class="text-sm font-bold tracking-tight text-primary leading-none" style="font-family: 'Manrope', sans-serif;">GNN-RESERVOIRNET</span>
+        <span class="text-[9px] text-secondary tracking-widest uppercase leading-tight mt-0.5" style="font-family: 'Manrope', sans-serif;">Reservoir Intelligence</span>
+    </div>
+</div>
+<div class="hidden lg:flex gap-6 items-center" style="font-family: 'Manrope', sans-serif;">
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="template.html">Overview</a>
+<a class="text-accent text-sm font-medium border-b border-accent pb-1" href="network.html">Network</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="forecast.html">Forecasts</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="climate.html">Climate</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="explain.html">Explainability</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="#">Performance</a>
+
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded">
+    <div class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></div>
+    <span class="text-[10px] font-semibold text-primary tracking-wider uppercase" style="font-family: 'Manrope', sans-serif;">Model Ready</span>
+</div>
+<div class="relative">
+    <input type="text" placeholder="Search reservoir..." class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-4 pr-4 text-xs text-primary placeholder:text-secondary focus:outline-none focus:border-outline w-48 transition-colors" style="font-family: 'Manrope', sans-serif;">
+</div>
+</div>
+<button class="lg:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Ambient Depth Canvas Background -->
+<div class="relative w-full bg-surface px-gutter-desktop py-space-xl overflow-hidden">
+<!-- Atmospheric subtle glow -->
+<div class="absolute -top-32 left-1/4 w-[640px] h-[340px] bg-accent/5 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-[420px] h-[420px] bg-accent-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- 1. PAGE HEADER -->
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container-high mb-space-md">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-accent animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-accent">RESERVOIR NETWORK</span>
+<span class="font-mono-data text-label-sm text-outline ml-space-xs">MESH-ID: RES-GNN-IND</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg lg:font-display-lg lg:text-display-lg text-accent tracking-tight leading-tight">
+          Water doesn’t move in isolation.
+        </h1>
+<p class="font-body-lg text-body-lg text-accent-variant mt-space-sm max-w-2xl">
+          Explore the spatial graph topology of reservoirs. Upstream impoundments, discharge cascades, and hydrodynamic delay channels dynamically condition GNN predictive layers across peninsular basins.
+        </p>
+</div>
+<!-- Centered Search Bar -->
+<div class="flex-1 flex justify-end lg:justify-center w-full lg:w-auto z-50 pb-1">
+  <div class="relative w-full max-w-sm">
+    <span class="material-symbols-outlined text-outline absolute left-3 top-1/2 -translate-y-1/2 text-[18px] pointer-events-none">search</span>
+    <input id="hero-search-input" class="w-full h-10 pl-10 pr-10 rounded bg-surface-container-high border border-outline-variant text-accent placeholder:text-outline focus:outline-none focus:border-accent transition-colors font-body-sm shadow-sm cursor-text" placeholder="Select or search a reservoir..." type="text" autocomplete="off"/>
+    <span class="material-symbols-outlined text-outline absolute right-3 top-1/2 -translate-y-1/2 text-[20px] pointer-events-none transition-transform" id="hero-search-arrow">arrow_drop_down</span>
+    <!-- Dropdown -->
+    <div id="hero-search-dropdown" class="absolute top-full left-0 right-0 mt-2 bg-surface-container-highest border border-outline-variant rounded-lg shadow-2xl overflow-hidden z-50 hidden flex-col max-h-64 overflow-y-auto font-body-sm">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Telemetry cluster & Reset -->
+<div class="flex flex-wrap items-center justify-end gap-space-sm shrink-0">
+<div class="px-space-md py-space-xs rounded bg-surface-container flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">NODES</span>
+<span class="font-mono-data text-body-sm text-accent font-semibold">10 RES</span>
+</div>
+<div class="px-space-md py-space-xs rounded bg-surface-container flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">EDGES</span>
+<span class="font-mono-data text-body-sm text-accent-secondary font-semibold">9 DIRECTED</span>
+</div>
+<div class="hidden sm:flex px-space-md py-space-xs rounded bg-surface-container items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">BASINS</span>
+<span class="font-mono-data text-body-sm text-accent">KRISHNA · CAUVERY · NARMADA</span>
+</div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-bright text-accent transition-colors flex items-center gap-space-xs" id="btn-reset-view">
+<span class="material-symbols-outlined text-[16px] text-outline">filter_center_focus</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Reset View</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. MAIN NETWORK EXPERIENCE (CANVAS + FLOATING HUD + DRAWER) -->
+<div class="relative w-full h-[700px] rounded-xl bg-surface-container-lowest overflow-hidden shadow-2xl">
+<!-- Synthetic Aperture Radar (SAR) Elevation Contour Map Background Asset -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<img alt="Synthetic aperture radar SAR elevation map of river delta and reservoir valleys" class="w-full h-full object-cover opacity-50 mix-blend-luminosity brightness-90 contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8GEkDebUnBBkgAeiazMNthhZtqaCTkq7HLrd7xfTgn18WXmh2-rnnXMDefoXUMtk28ra0RcqKcGg-k7vJT8ds5cOJKjZFAklvv2qulswTucrRez9yAmVenqfxc4b1qAtRoR962K70Sj9Ih2WGLMHosO-0rQ5D1Ss8PbXuH5VflKBL874-UxorH2B70AOKbnZLIntXmlb61njcr0MAkMXrja9R0xAgkJZL1Rt4xLsskH5_wdLV-Ao"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-surface-container-lowest/70 pointer-events-none"></div>
+</div>
+<!-- Bathymetric Topo Texture Overlay -->
+<div class="absolute inset-0 z-[1] opacity-20 pointer-events-none mix-blend-screen">
+<svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="48" id="mesh-grid" patternunits="userSpaceOnUse" width="48">
+<path class="text-outline-variant" d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-dasharray="6 4" stroke-width="0.5"></path>
+</pattern>
+<radialgradient cx="55%" cy="50%" id="topo-rad" r="65%">
+<stop offset="0%" stop-color="#48efef" stop-opacity="0.12"></stop>
+<stop offset="50%" stop-color="#00a6e0" stop-opacity="0.04"></stop>
+<stop offset="100%" stop-color="#080c10" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="url(#mesh-grid)" height="100%" width="100%"></rect>
+<rect fill="url(#topo-rad)" height="100%" width="100%"></rect>
+<!-- Bathymetric contour ribbons -->
+<path class="text-accent-secondary/15" d="M-50,180 Q250,90 520,240 T1100,200 T1600,320" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+<path class="text-accent-secondary/10" d="M-20,290 Q300,220 620,380 T1180,310 T1650,440" fill="none" stroke="currentColor" stroke-width="0.8"></path>
+<path class="text-accent/10" d="M-80,420 Q280,390 690,490 T1250,440 T1700,580" fill="none" stroke="currentColor" stroke-dasharray="6 4" stroke-width="0.8"></path>
+<path class="text-accent-secondary/15" d="M0,580 Q360,510 740,620 T1320,580 T1750,690" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+</div>
+<!-- Floating Controls: Top Left -->
+<div class="absolute top-space-md left-space-md z-30 flex items-center gap-space-xs bg-surface-container-high/90 backdrop-blur-md p-space-xs rounded-lg shadow-md">
+<button class="px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider bg-surface-variant text-accent font-semibold transition-all shadow-sm" id="view-mode-graph">
+          GRAPH TOPOLOGY
+        </button>
+<button class="px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-accent hover:bg-surface-variant transition-all" id="view-mode-attention" title="Actual GAT weights currently unavailable.">
+          GNN ATTENTION
+        </button>
+</div>
+<!-- Floating Controls: Top Right Canvas Tools -->
+<div class="absolute top-space-md right-space-md z-30 flex items-center gap-space-xs bg-surface-container-high/90 backdrop-blur-md p-space-xs rounded-lg shadow-md">
+<button class="w-8 h-8 rounded flex items-center justify-center text-outline hover:text-accent hover:bg-surface-variant transition-colors" id="btn-zoom-in" title="Zoom in">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-outline hover:text-accent hover:bg-surface-variant transition-colors" id="btn-zoom-out" title="Zoom out">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-outline hover:text-accent hover:bg-surface-variant transition-colors" id="btn-fullscreen-toggle" title="Maximize view">
+<span class="material-symbols-outlined text-[18px]">crop_free</span>
+</button>
+</div>
+<!-- Floating Controls: Bottom Left Legend -->
+<div class="absolute bottom-space-md left-space-md z-30 hidden sm:flex flex-col gap-space-xs p-space-md rounded-lg bg-surface-container-high/85 backdrop-blur-md shadow-lg pointer-events-none">
+<div class="font-label-sm text-label-sm uppercase text-outline tracking-wider mb-space-xs">Topology Legend</div>
+<div class="flex items-center gap-space-sm font-mono-data text-body-sm text-accent-variant">
+<span class="w-3 h-3 rounded-full bg-accent/20 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span></span>
+<span>Reservoir Node (Sensor Station)</span>
+</div>
+<div class="flex items-center gap-space-sm font-mono-data text-body-sm text-accent-variant">
+<span class="w-4 h-0.5 bg-accent-secondary"></span>
+<span>Hydrographic River Reach</span>
+</div>
+<div class="flex items-center gap-space-sm font-mono-data text-body-sm text-accent-variant">
+<span class="w-4 h-0.5 bg-gradient-to-r from-primary to-transparent animate-pulse"></span>
+<span>Directional GNN Attention Inflow</span>
+</div>
+</div>
+<!-- Floating Controls: Bottom Right Telemetry Pill -->
+<div class="absolute bottom-space-md right-space-md z-30 hidden lg:flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-high/85 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+<span class="font-mono-data text-label-sm text-accent-variant">KRISHNA-CAUVERY CASCADE: 10 ACTIVE STATIONS</span>
+</div>
+<!-- Hover Tooltip HUD (Positioned via JS) -->
+<div class="absolute z-40 hidden pointer-events-none transition-all duration-150 p-space-md rounded-lg bg-surface-container-highest/95 backdrop-blur-xl shadow-2xl max-w-xs" id="graph-tooltip">
+<div class="flex items-center justify-between gap-space-md mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-accent tracking-wide" id="tt-title">NODE</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline" id="tt-basin">BASIN</span>
+</div>
+<div class="space-y-space-xs font-mono-data text-body-sm">
+<div class="flex items-center justify-between text-accent-variant">
+<span>Inflow Storage:</span>
+<span class="text-accent font-semibold" id="tt-storage">--%</span>
+</div>
+<div class="flex items-center justify-between text-accent-variant">
+<span>Upstream Confluences:</span>
+<span class="text-accent-secondary font-medium" id="tt-up">--</span>
+</div>
+<div class="flex items-center justify-between text-accent-variant">
+<span>Downstream Target:</span>
+<span class="text-accent font-medium" id="tt-down">--</span>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE NETWORK SVG VISUALIZATION CANVAS -->
+<svg class="relative z-10 w-full h-full select-none cursor-grab active:cursor-grabbing" id="reservoir-svg-canvas" viewbox="0 0 1180 700">
+<defs>
+<!-- Gradients for directed flow edges -->
+<lineargradient id="flowGrad1" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#48efef" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#00a6e0" stop-opacity="0.3"></stop>
+</lineargradient>
+<lineargradient id="flowGradActive" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#48efef"></stop>
+<stop offset="50%" stop-color="#56f9f9"></stop>
+<stop offset="100%" stop-color="#7bd0ff"></stop>
+</lineargradient>
+<!-- Marker arrows for flows -->
+<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="22" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 9 5 L 0 9 z" fill="#4dd0e1" opacity="0.8"></path>
+</marker>
+<marker id="arrow-active" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="24" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#56f9f9"></path>
+</marker>
+<!-- Node Glow Filter -->
+<filter height="200%" id="glow-cyan" width="200%" x="-50%" y="-50%">
+<fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+<femerge>
+<femergenode in="blur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- RIVER BASIN BASAL POLYLINES (Background Hydrologic Veins) -->
+<g class="basin-veins opacity-25">
+<!-- Krishna Tributary Lines -->
+<path d="M 210,140 C 270,170 330,230 420,260 S 550,290 680,270 T 920,290" fill="none" stroke="#00a6e0" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<!-- Bhima / Ujjani Confluence -->
+<path d="M 280,70 C 330,120 370,190 420,260" fill="none" stroke="#00a6e0" stroke-width="1.8"></path>
+<!-- Tungabhadra feeder -->
+<path d="M 330,420 C 380,390 440,360 520,330 T 680,270" fill="none" stroke="#00a6e0" stroke-width="2"></path>
+<!-- Cauvery Mainstem -->
+<path d="M 360,540 C 430,530 520,540 620,570 T 820,590" fill="none" stroke="#7bd0ff" stroke-dasharray="6 4" stroke-width="2"></path>
+<!-- Narmada / Tapi Upper Runoffs -->
+<path d="M 240,40 C 360,35 480,50 640,45" fill="none" stroke="#4dd0e1" stroke-width="1.5"></path>
+</g>
+<!-- DIRECTED GRAPH EDGES (Dynamic Flow Lines) -->
+<g id="network-edges">
+<!-- E1: Almatti -> Srisailam (Krishna Reach 1) -->
+<path class="edge-path transition-all duration-300" d="M 330,240 C 440,240 540,260 670,270" data-from="almatti" data-to="srisailam" fill="none" id="edge-almatti-srisailam" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2.2"></path>
+<!-- E2: Ujjani -> Almatti Feeder Area -->
+<path class="edge-path transition-all duration-300" d="M 280,110 C 290,160 300,190 330,240" data-from="ujjani" data-to="almatti" fill="none" id="edge-ujjani-almatti" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="1.8"></path>
+<!-- E3: Tungabhadra -> Srisailam (Southern Feeder) -->
+<path class="edge-path transition-all duration-300" d="M 430,370 C 510,360 580,330 670,270" data-from="tungabhadra" data-to="srisailam" fill="none" id="edge-tungabhadra-srisailam" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2.2"></path>
+<!-- E4: Srisailam -> Nagarjuna Sagar (Krishna Lower Gorge) -->
+<path class="edge-path transition-all duration-300" d="M 690,270 C 760,265 800,270 850,285" data-from="srisailam" data-to="nagarjunasagar" fill="none" id="edge-srisailam-nagarjunasagar" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="3"></path>
+<!-- E5: KRS (Cauvery) -> Mettur -->
+<path class="edge-path transition-all duration-300" d="M 410,540 C 480,530 540,550 630,560" data-from="krs" data-to="mettur" fill="none" id="edge-krs-mettur" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<!-- E6: Sardar Sarovar -> Ukai (Western Belt) -->
+<path class="edge-path transition-all duration-300" d="M 240,60 C 250,90 260,115 270,150" data-from="sardarsarovar" data-to="ukai" fill="none" id="edge-sardar-ukai" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2"></path>
+<!-- E7: Jayakwadi -> Srisailam Regional Inter-basin (Teleconnection Edge) -->
+<path class="edge-path transition-all duration-300 opacity-60" d="M 500,120 C 570,160 630,210 680,265" data-from="jayakwadi" data-to="srisailam" fill="none" id="edge-jayakwadi-srisailam" stroke="#3b4949" stroke-dasharray="6 4" stroke-width="1.2"></path>
+<!-- E8: Koyna -> Almatti (Upper Krishna Ridge) -->
+<path class="edge-path transition-all duration-300" d="M 210,210 C 250,215 280,225 320,238" data-from="koyna" data-to="almatti" fill="none" id="edge-koyna-almatti" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2"></path>
+<!-- E9: Bhadra -> Tungabhadra (Feeder Cascade) -->
+<path class="edge-path transition-all duration-300" d="M 370,440 C 390,420 405,400 425,375" data-from="bhadra" data-to="tungabhadra" fill="none" id="edge-bhadra-tungabhadra" marker-end="url(#arrow)" stroke="url(#flowGrad1)" stroke-dasharray="6 4" stroke-width="2"></path>
+</g>
+<!-- RESERVOIR NODES GROUP -->
+<g class="cursor-pointer" id="network-nodes">
+<!-- 1. SRISAILAM (MID-REACH HUB - Default Active) -->
+<g class="node-group" data-id="srisailam" id="node-srisailam" transform="translate(685, 270)">
+<circle class="node-pulse animate-ping origin-center opacity-30" fill="#4dd0e1" r="8"></circle>
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.12" r="9"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" filter="url(#glow-cyan)" r="9" stroke="#4dd0e1" stroke-width="2.5"></circle>
+<circle class="node-core" fill="#56f9f9" r="3"></circle>
+<text class="font-mono-data text-body-sm font-semibold pointer-events-none" fill="#003737" text-anchor="middle" y="4">SR</text>
+<text class="font-headline-sm text-body-sm font-medium fill-on-surface select-none pointer-events-none" x="28" y="5">Srisailam</text>
+<text class="font-mono-data text-label-sm uppercase fill-primary/80 select-none pointer-events-none" x="28" y="19">KRISHNA · 84%</text>
+</g>
+<!-- 2. ALMATTI (Upstream Krishna) -->
+<g class="node-group" data-id="almatti" id="node-almatti" transform="translate(325, 240)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="8"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="8" stroke="#00a6e0" stroke-width="1.8"></circle>
+<circle class="node-core" fill="#7bd0ff" r="2.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#00354a" text-anchor="middle" y="3.5">AL</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" text-anchor="middle" x="-18" y="-22">Almatti</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" text-anchor="middle" x="-18" y="-9">78% CAP</text>
+</g>
+<!-- 3. NAGARJUNA SAGAR (Downstream Krishna) -->
+<g class="node-group" data-id="nagarjunasagar" id="node-nagarjunasagar" transform="translate(860, 285)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="12"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="12" stroke="#00a6e0" stroke-width="2"></circle>
+<circle class="node-core" fill="#4dd0e1" r="4.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#003737" text-anchor="middle" y="3.5">NS</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" x="24" y="2">Nagarjuna Sagar</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" x="24" y="16">82% CAP · TERM</text>
+</g>
+<!-- 4. TUNGABHADRA (Feeder) -->
+<g class="node-group" data-id="tungabhadra" id="node-tungabhadra" transform="translate(425, 370)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="9"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="10" stroke="#00a6e0" stroke-width="1.8"></circle>
+<circle class="node-core" fill="#7bd0ff" r="2.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#00354a" text-anchor="middle" y="3.5">TB</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" text-anchor="middle" x="-20" y="24">Tungabhadra</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" text-anchor="middle" x="-20" y="36">64% CAP</text>
+</g>
+<!-- 5. UJJANI (Upper Bhima) -->
+<g class="node-group" data-id="ujjani" id="node-ujjani" transform="translate(275, 105)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="12"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="9" stroke="#859493" stroke-width="1.5"></circle>
+<circle class="node-core" fill="#aebed8" r="3"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#0b1c30" text-anchor="middle" y="3.5">UJ</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" x="20" y="0">Ujjani</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" x="20" y="14">BHIMA · 59%</text>
+</g>
+<!-- 6. KRISHNARAJA SAGARA (KRS - Cauvery Upstream) -->
+<g class="node-group" data-id="krs" id="node-krs" transform="translate(405, 540)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="8"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="8" stroke="#00a6e0" stroke-width="1.8"></circle>
+<circle class="node-core" fill="#7bd0ff" r="2.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#00354a" text-anchor="middle" y="3.5">KR</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" text-anchor="middle" x="-20" y="24">KRS Dam</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" text-anchor="middle" x="-20" y="36">CAUVERY · 71%</text>
+</g>
+<!-- 7. METTUR DAM (Cauvery Downstream) -->
+<g class="node-group" data-id="mettur" id="node-mettur" transform="translate(635, 565)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="8"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="8" stroke="#00a6e0" stroke-width="1.8"></circle>
+<circle class="node-core" fill="#4dd0e1" r="2.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#003737" text-anchor="middle" y="3.5">MT</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" x="22" y="3">Mettur</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" x="22" y="16">68% CAP</text>
+</g>
+<!-- 8. JAYAKWADI (Godavari Basin) -->
+<g class="node-group" data-id="jayakwadi" id="node-jayakwadi" transform="translate(495, 115)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="9"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="10" stroke="#859493" stroke-width="1.5"></circle>
+<circle class="node-core" fill="#aebed8" r="3.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#0b1c30" text-anchor="middle" y="3.5">JW</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" x="20" y="0">Jayakwadi</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" x="20" y="14">GODAVARI · 62%</text>
+</g>
+<!-- 9. SARDAR SAROVAR (Narmada Basin) -->
+<g class="node-group" data-id="sardarsarovar" id="node-sardarsarovar" transform="translate(235, 55)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="10"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="10" stroke="#00a6e0" stroke-width="1.8"></circle>
+<circle class="node-core" fill="#4dd0e1" r="2.5"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#003737" text-anchor="middle" y="3.5">SS</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" text-anchor="middle" x="-20" y="-18">Sardar Sarovar</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" text-anchor="middle" x="-20" y="-7">NARMADA · 89%</text>
+</g>
+<!-- 10. UKAI DAM (Tapi Basin) -->
+<g class="node-group" data-id="ukai" id="node-ukai" transform="translate(270, 150)">
+<circle class="node-halo transition-all duration-300" fill="#00a6e0" fill-opacity="0.1" r="9"></circle>
+<circle class="node-ring transition-all duration-300" fill="#181c20" r="9" stroke="#859493" stroke-width="1.5"></circle>
+<circle class="node-core" fill="#7bd0ff" r="3"></circle>
+<text class="font-mono-data text-label-sm font-medium pointer-events-none" fill="#00354a" text-anchor="middle" y="3.5">UK</text>
+<text class="font-body-md text-body-sm font-medium fill-on-surface pointer-events-none" text-anchor="middle" x="-18" y="24">Ukai</text>
+<text class="font-mono-data text-label-sm uppercase fill-outline pointer-events-none" text-anchor="middle" x="-18" y="36">TAPI · 75%</text>
+</g>
+<!-- AUXILIARY FEEDERS (Visual context) -->
+<!-- Koyna -->
+<g class="node-group" data-id="koyna" id="node-koyna" transform="translate(205, 205)">
+<circle class="node-halo" fill="#00a6e0" fill-opacity="0.1" r="10"></circle>
+<circle class="node-ring" fill="#181c20" r="8" stroke="#859493" stroke-width="1.2"></circle>
+<circle class="node-core" fill="#7bd0ff" r="2.5"></circle>
+<text class="font-body-md text-body-sm fill-on-surface-variant pointer-events-none" text-anchor="middle" x="-15" y="-14">Koyna</text>
+</g>
+<!-- Bhadra -->
+<g class="node-group" data-id="bhadra" id="node-bhadra" transform="translate(365, 445)">
+<circle class="node-halo" fill="#00a6e0" fill-opacity="0.1" r="10"></circle>
+<circle class="node-ring" fill="#181c20" r="8" stroke="#859493" stroke-width="1.2"></circle>
+<circle class="node-core" fill="#7bd0ff" r="2.5"></circle>
+<text class="font-body-md text-body-sm fill-on-surface-variant pointer-events-none" x="18" y="18">Bhadra</text>
+</g>
+</g>
+</svg>
+<!-- 3. SLIDE-OVER TELEMETRY INSPECTION DRAWER (Positioned right over canvas) -->
+<aside class="absolute top-0 right-0 bottom-0 w-full sm:w-[420px] bg-surface-container/95 backdrop-blur-2xl z-40 transform transition-transform duration-300 ease-out translate-x-0 flex flex-col justify-between overflow-y-auto shadow-2xl" id="reservoir-drawer">
+<div class="p-space-md">
+<!-- Drawer Header -->
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="inline-block w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-accent font-semibold">MODEL CONNECTED</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-accent font-semibold tracking-tight" id="drawer-title">SRISAILAM</h2>
+<p class="font-mono-data text-body-sm text-outline mt-space-xs" id="drawer-subtitle">Krishna Basin · Lat 16.08°N, Long 78.86°E</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center text-outline hover:text-accent transition-colors" id="btn-close-drawer" title="Close drawer">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Section 1: Network Position Stats -->
+<div class="mb-space-md">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline block mb-space-sm">NETWORK POSITION</span>
+<div class="grid grid-cols-3 gap-space-xs">
+<div class="py-1 px-2 rounded bg-surface-container-low">
+<span class="font-mono-data text-label-sm text-outline block">UPSTREAM</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-accent-secondary" id="drawer-up-count">2</span>
+<span class="font-mono-data text-label-sm text-accent-variant block">Feeders</span>
+</div>
+<div class="py-1 px-2 rounded bg-surface-container-low">
+<span class="font-mono-data text-label-sm text-outline block">DOWNSTREAM</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-accent" id="drawer-down-count">1</span>
+<span class="font-mono-data text-label-sm text-accent-variant block">Cascades</span>
+</div>
+<div class="py-1 px-2 rounded bg-surface-container-low">
+<span class="font-mono-data text-label-sm text-outline block">GNN WEIGHT</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-accent" id="drawer-gnn-weight">0.88</span>
+<span class="font-mono-data text-label-sm text-outline-variant block">Attention</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Connected Reservoirs List -->
+<div class="mb-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline">CONNECTED TOPOLOGY</span>
+<span class="font-mono-data text-label-sm text-outline-variant">CLICK TO FOCUS</span>
+</div>
+<div class="space-y-space-xs font-mono-data text-body-sm" id="drawer-connected-list">
+<!-- Dynamically populated or static baseline -->
+<div class="connected-item py-1.5 px-space-sm rounded bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer flex items-center justify-between" data-target="almatti">
+<div class="flex items-center gap-space-xs text-accent">
+<span class="material-symbols-outlined text-accent-secondary text-[16px]">arrow_upward</span>
+<span class="font-medium">Almatti Dam</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">Storage: 78%</span>
+<span class="px-space-xs py-0.5 rounded bg-accent-secondary/20 text-accent-secondary text-label-sm">UPSTREAM</span>
+</div>
+</div>
+<div class="connected-item py-1.5 px-space-sm rounded bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer flex items-center justify-between" data-target="tungabhadra">
+<div class="flex items-center gap-space-xs text-accent">
+<span class="material-symbols-outlined text-accent-secondary text-[16px]">arrow_upward</span>
+<span class="font-medium">Tungabhadra</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">Storage: 64%</span>
+<span class="px-space-xs py-0.5 rounded bg-accent-secondary/20 text-accent-secondary text-label-sm">UPSTREAM</span>
+</div>
+</div>
+<div class="connected-item py-1.5 px-space-sm rounded bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer flex items-center justify-between" data-target="nagarjunasagar">
+<div class="flex items-center gap-space-xs text-accent">
+<span class="material-symbols-outlined text-accent text-[16px]">arrow_downward</span>
+<span class="font-medium">Nagarjuna Sagar</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-outline">Storage: 82%</span>
+<span class="px-space-xs py-0.5 rounded bg-accent/20 text-accent text-label-sm">DOWNSTREAM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: 12-Week Probabilistic Outlook Mini Card -->
+<div class="p-space-sm rounded-xl bg-surface-container-low mb-space-xs">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline">12-WEEK OUTLOOK (P50)</span>
+<span class="font-mono-data text-label-sm text-accent">MULTI-HORIZON</span>
+</div>
+<div class="flex items-baseline justify-between mb-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-accent" id="drawer-p50">2,410</span>
+<span class="font-mono-data text-body-sm text-outline">m³/s discharge</span>
+</div>
+<span id="drawer-status" class="px-2 py-0.5 rounded text-[10px] font-mono-data font-semibold bg-accent/20 text-accent border border-accent/40 uppercase tracking-wider">Safe</span>
+</div>
+<div class="flex items-center justify-between font-mono-data text-label-sm text-accent-variant mb-space-md">
+<span>P10 — P90 Confidence Band:</span>
+<span class="text-accent font-medium" id="drawer-band">1,650 — 3,720 m³/s</span>
+</div>
+<!-- Minimal P10-P50-P90 Forecast Visualization -->
+<div class="w-full relative h-14 bg-surface rounded-lg p-2 flex items-center justify-center overflow-hidden border border-outline-variant/30">
+    <!-- P90 Band -->
+    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <path d="M0,80 Q25,75 50,20 T100,60 L100,90 Q75,95 50,50 T0,95 Z" fill="rgba(77, 208, 225, 0.05)" />
+        <path d="M0,80 Q25,75 50,20 T100,60" fill="none" stroke="rgba(77, 208, 225, 0.3)" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <path d="M0,95 Q25,85 50,50 T100,90" fill="none" stroke="rgba(77, 208, 225, 0.3)" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <!-- P50 Line -->
+        <path d="M0,88 Q25,80 50,35 T100,75" fill="none" stroke="#4dd0e1" stroke-width="2"/>
+    </svg>
+    <div class="absolute left-2 top-2 text-[8px] font-mono-data text-outline">P90</div>
+    <div class="absolute left-2 top-1/2 -translate-y-1/2 text-[8px] font-mono-data text-accent font-bold">P50</div>
+    <div class="absolute left-2 bottom-2 text-[8px] font-mono-data text-outline">P10</div>
+</div>
+<p class="font-mono-data text-label-sm text-outline-variant mt-space-xs text-right">Demonstration values for GNN forecast simulation.</p>
+</div>
+</div>
+<!-- Section 4: Action Tray -->
+<div class="p-space-md bg-surface-container border-t border-outline-variant/30 flex flex-col gap-space-xs">
+<a class="w-full py-2 px-space-md rounded bg-accent hover:bg-accent-secondary text-background font-semibold font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-space-xs shadow-lg transition-all" href="forecast.html">
+<span>View Full Forecast</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<button id="btn-trace-flow" class="w-full py-2 px-space-md rounded bg-surface-variant hover:bg-surface-bright text-accent font-semibold font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-space-xs transition-all border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-accent">water_drop</span>
+<span>Trace Flow Connections</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- 4. NETWORK INSIGHT STRIP (Directly below hero canvas) -->
+<div class="mt-space-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">NETWORK SCALE</span>
+<div class="my-space-xs">
+<div class="flex items-center justify-between"><div class="font-headline-lg text-headline-lg font-bold text-accent">10 reservoirs</div><span class="material-symbols-outlined text-accent text-3xl opacity-50">scatter_plot</span></div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">3 major peninsular hydro basins</p>
+</div>
+<div class="font-mono-data text-label-sm text-accent flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+<span>Coverage: 114,200 km² drainage</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">CONNECTED SYSTEM</span>
+<div class="my-space-xs">
+<div class="flex items-center justify-between"><div class="font-headline-lg text-headline-lg font-bold text-accent">9 relationships</div><span class="material-symbols-outlined text-accent-secondary text-3xl opacity-50">polyline</span></div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Bidirectional spatial propagation</p>
+</div>
+<div class="font-mono-data text-label-sm text-accent-secondary flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Hydrodynamic lag modeled</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">FORECAST HORIZON</span>
+<div class="my-space-xs">
+<div class="flex items-center justify-between"><div class="font-headline-lg text-headline-lg font-bold text-accent">12 weeks</div><span class="material-symbols-outlined text-accent text-3xl opacity-50">timeline</span></div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Multi-horizon GNN recurrence</p>
+</div>
+<div class="font-mono-data text-label-sm text-accent flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+<span>Rolling seasonal autoregression</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">MODEL ARCHITECTURE</span>
+<div class="my-space-xs">
+<div class="flex items-center justify-between"><div class="font-headline-lg text-headline-lg font-bold text-accent">Spatial attention</div><span class="material-symbols-outlined text-accent-secondary text-3xl opacity-50">hub</span></div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Topological message passing</p>
+</div>
+<div class="font-mono-data text-label-sm text-accent-secondary flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Dynamic edge weighting</span>
+</div>
+</div>
+</div>
+<!-- 5. SECONDARY EDITORIAL SECTION: 'EXPLORE THE SYSTEM' -->
+<div class="mt-space-xl pt-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container-high mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-accent">EXPLORE THE SYSTEM</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-accent font-semibold tracking-tight">Follow the water.</h2>
+<p class="font-body-lg text-body-lg text-accent-variant mt-1 max-w-xl">
+            Select a reservoir to trace its connected system and move directly into its probabilistic forecast, planetary climate context, or model explanation.
+          </p>
+</div>
+<span class="font-mono-data text-label-sm text-outline">EARTH-RES-09 / GNN PIPELINE v3.4</span>
+</div>
+<!-- 3 Minimal Destination Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Forecast Card -->
+<a class="group p-space-lg rounded-xl bg-surface-container hover:bg-surface-bright transition-all flex flex-col justify-between relative overflow-hidden" data-path="forecasts" href="#">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/10 transition-colors"></div>
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-accent mb-space-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">water_drop</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline block">12-WEEK PROBABILISTIC OUTLOOK</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-accent mt-1 group-hover:text-accent transition-colors">
+  See how the connected reservoir network translates into future inflow uncertainty.
+</h3>
+</div>
+<div class="pt-space-lg flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-accent group-hover:translate-x-1 transition-transform">
+<span>Explore forecasts</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</a>
+<!-- Climate Card -->
+<a class="group p-space-lg rounded-xl bg-surface-container hover:bg-surface-bright transition-all flex flex-col justify-between relative overflow-hidden" data-path="climate" href="#">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-accent-secondary mb-space-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">cyclone</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline block">LARGE-SCALE CLIMATE CONTEXT</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-accent mt-1 group-hover:text-accent-secondary transition-colors">
+  Understand how ENSO, IOD and climate signals condition the forecast.
+</h3>
+</div>
+<div class="pt-space-lg flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-accent-secondary group-hover:translate-x-1 transition-transform">
+<span>Explore climate</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</a>
+<!-- Explainability Card -->
+<a class="group p-space-lg rounded-xl bg-surface-container hover:bg-surface-bright transition-all flex flex-col justify-between relative overflow-hidden" data-path="explainability" href="#">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-colors"></div>
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary mb-space-md group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline block">UNDERSTAND MODEL INFLUENCE</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-accent mt-1 group-hover:text-tertiary transition-colors">
+  Explore spatial attention and feature importance behind the prediction.
+</h3>
+</div>
+<div class="pt-space-lg flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-tertiary group-hover:translate-x-1 transition-transform">
+<span>Explore explainability</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- CLIENT INTERACTIVITY & NETWORK TOPOLOGY STATE SCRIPT -->
+<script>
+  (function initReservoirNetwork() {
+    // Database of reservoir nodes with topological edges and forecast telemetry
+    const reservoirData = {
+      srisailam: {
+        id: "srisailam",
+        name: "SRISAILAM",
+        subtitle: "Krishna Basin · Lat 16.08°N, Long 78.86°E",
+        basin: "Krishna Basin",
+        storage: "84%",
+        upstream: [
+          { id: "almatti", name: "Almatti Dam", storage: "78%" },
+          { id: "tungabhadra", name: "Tungabhadra", storage: "64%" }
+        ],
+        downstream: [
+          { id: "nagarjunasagar", name: "Nagarjuna Sagar", storage: "82%" }
+        ],
+        gnnWeight: "0.88",
+        p50: "2,410",
+        band: "1,650 — 3,720 m³/s"
+      },
+      almatti: {
+        id: "almatti",
+        name: "ALMATTI DAM",
+        subtitle: "Upper Krishna Basin · Lat 16.33°N, Long 75.88°E",
+        basin: "Krishna Basin",
+        storage: "78%",
+        upstream: [
+          { id: "ujjani", name: "Ujjani Dam", storage: "59%" },
+          { id: "koyna", name: "Koyna Dam", storage: "72%" }
+        ],
+        downstream: [
+          { id: "srisailam", name: "Srisailam Dam", storage: "84%" }
+        ],
+        gnnWeight: "0.91",
+        p50: "1,840",
+        band: "1,220 — 2,900 m³/s"
+      },
+      nagarjunasagar: {
+        id: "nagarjunasagar",
+        name: "NAGARJUNA SAGAR",
+        subtitle: "Lower Krishna Basin · Lat 16.57°N, Long 79.31°E",
+        basin: "Krishna Basin",
+        storage: "82%",
+        upstream: [
+          { id: "srisailam", name: "Srisailam Dam", storage: "84%" }
+        ],
+        downstream: [],
+        gnnWeight: "0.94",
+        p50: "3,150",
+        band: "2,400 — 4,300 m³/s"
+      },
+      tungabhadra: {
+        id: "tungabhadra",
+        name: "TUNGABHADRA",
+        subtitle: "Krishna Sub-basin · Lat 15.26°N, Long 76.33°E",
+        basin: "Krishna Basin",
+        storage: "64%",
+        upstream: [
+          { id: "bhadra", name: "Bhadra Dam", storage: "60%" }
+        ],
+        downstream: [
+          { id: "srisailam", name: "Srisailam Dam", storage: "84%" }
+        ],
+        gnnWeight: "0.76",
+        p50: "980",
+        band: "620 — 1,490 m³/s"
+      },
+      ujjani: {
+        id: "ujjani",
+        name: "UJJANI DAM",
+        subtitle: "Bhima Sub-basin · Lat 18.07°N, Long 75.12°E",
+        basin: "Krishna Basin",
+        storage: "59%",
+        upstream: [],
+        downstream: [
+          { id: "almatti", name: "Almatti Dam", storage: "78%" }
+        ],
+        gnnWeight: "0.68",
+        p50: "610",
+        band: "340 — 960 m³/s"
+      },
+      krs: {
+        id: "krs",
+        name: "KRISHNARAJA SAGARA",
+        subtitle: "Cauvery Basin · Lat 12.42°N, Long 76.57°E",
+        basin: "Cauvery Basin",
+        storage: "71%",
+        upstream: [],
+        downstream: [
+          { id: "mettur", name: "Mettur Dam", storage: "68%" }
+        ],
+        gnnWeight: "0.85",
+        p50: "1,420",
+        band: "950 — 2,100 m³/s"
+      },
+      mettur: {
+        id: "mettur",
+        name: "METTUR DAM",
+        subtitle: "Cauvery Lower Reach · Lat 11.80°N, Long 77.80°E",
+        basin: "Cauvery Basin",
+        storage: "68%",
+        upstream: [
+          { id: "krs", name: "KRS Dam", storage: "71%" }
+        ],
+        downstream: [],
+        gnnWeight: "0.82",
+        p50: "1,750",
+        band: "1,100 — 2,680 m³/s"
+      },
+      jayakwadi: {
+        id: "jayakwadi",
+        name: "JAYAKWADI DAM",
+        subtitle: "Godavari Basin · Lat 19.48°N, Long 75.38°E",
+        basin: "Godavari Basin",
+        storage: "62%",
+        upstream: [],
+        downstream: [],
+        gnnWeight: "0.73",
+        p50: "890",
+        band: "510 — 1,380 m³/s"
+      },
+      sardarsarovar: {
+        id: "sardarsarovar",
+        name: "SARDAR SAROVAR",
+        subtitle: "Narmada Basin · Lat 21.83°N, Long 73.74°E",
+        basin: "Narmada Basin",
+        storage: "89%",
+        upstream: [],
+        downstream: [
+          { id: "ukai", name: "Ukai Dam", storage: "75%" }
+        ],
+        gnnWeight: "0.89",
+        p50: "3,890",
+        band: "2,700 — 5,200 m³/s"
+      },
+      ukai: {
+        id: "ukai",
+        name: "UKAI DAM",
+        subtitle: "Tapi Basin · Lat 21.25°N, Long 73.59°E",
+        basin: "Tapi Basin",
+        storage: "75%",
+        upstream: [
+          { id: "sardarsarovar", name: "Sardar Sarovar", storage: "89%" }
+        ],
+        downstream: [],
+        gnnWeight: "0.79",
+        p50: "1,290",
+        band: "800 — 1,940 m³/s"
+      }
+    };
+
+    // DOM References
+    const nodes = document.querySelectorAll(".node-group");
+    const edges = document.querySelectorAll(".edge-path");
+    const drawer = document.getElementById("reservoir-drawer");
+    const closeBtn = document.getElementById("btn-close-drawer");
+    const resetBtn = document.getElementById("btn-reset-view");
+    const tooltip = document.getElementById("graph-tooltip");
+    const svgCanvas = document.getElementById("reservoir-svg-canvas");
+
+    // Drawer Elements
+    const dTitle = document.getElementById("drawer-title");
+    const dSubtitle = document.getElementById("drawer-subtitle");
+    const dUpCount = document.getElementById("drawer-up-count");
+    const dDownCount = document.getElementById("drawer-down-count");
+    const dGnn = document.getElementById("drawer-gnn-weight");
+    const dP50 = document.getElementById("drawer-p50");
+    const dBand = document.getElementById("drawer-band");
+    const dStatus = document.getElementById("drawer-status");
+    const dConnectedList = document.getElementById("drawer-connected-list");
+
+    let activeNodeId = "srisailam";
+
+    function updateDrawer(nodeId) {
+      const data = reservoirData[nodeId];
+      if (!data) return;
+
+      dTitle.textContent = data.name;
+      dSubtitle.textContent = data.subtitle;
+      dUpCount.textContent = data.upstream.length;
+      dDownCount.textContent = data.downstream.length;
+      dGnn.textContent = data.gnnWeight;
+      dP50.textContent = data.p50;
+      dBand.textContent = data.band;
+      
+      if (dStatus) {
+          const p50Val = parseInt(data.p50.replace(/,/g, ''));
+          if (p50Val < 1000) {
+              dStatus.textContent = 'Drought Warning';
+              dStatus.className = 'px-2 py-0.5 rounded text-[10px] font-mono-data font-semibold bg-amber-500/20 text-amber-500 border border-amber-500/40 uppercase tracking-wider';
+          } else if (p50Val > 4000) {
+              dStatus.textContent = 'Flood Risk';
+              dStatus.className = 'px-2 py-0.5 rounded text-[10px] font-mono-data font-semibold bg-red-500/20 text-red-500 border border-red-500/40 uppercase tracking-wider';
+          } else {
+              dStatus.textContent = 'Safe';
+              dStatus.className = 'px-2 py-0.5 rounded text-[10px] font-mono-data font-semibold bg-accent/20 text-accent border border-accent/40 uppercase tracking-wider';
+          }
+      }
+
+      // Render connected list
+      dConnectedList.innerHTML = "";
+      if (data.upstream.length === 0 && data.downstream.length === 0) {
+        dConnectedList.innerHTML = `<div class="p-space-sm text-outline text-label-sm">Terminal single-point monitoring catchment.</div>`;
+      } else {
+        data.upstream.forEach(up => {
+          const item = document.createElement("div");
+          item.className = "connected-item py-1.5 px-space-sm rounded bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer flex items-center justify-between";
+          item.dataset.target = up.id;
+          item.innerHTML = `
+            <div class="flex items-center gap-space-xs text-accent">
+              <span class="material-symbols-outlined text-accent-secondary text-[16px]">arrow_upward</span>
+              <span class="font-medium">${up.name}</span>
+            </div>
+            <div class="flex items-center gap-space-sm">
+              <span class="text-outline">Storage: ${up.storage}</span>
+              <span class="px-space-xs py-0.5 rounded bg-accent-secondary/20 text-accent-secondary text-label-sm">UPSTREAM</span>
+            </div>
+          `;
+          item.addEventListener("click", () => selectNode(up.id));
+          dConnectedList.appendChild(item);
+        });
+
+        data.downstream.forEach(down => {
+          const item = document.createElement("div");
+          item.className = "connected-item py-1.5 px-space-sm rounded bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer flex items-center justify-between";
+          item.dataset.target = down.id;
+          item.innerHTML = `
+            <div class="flex items-center gap-space-xs text-accent">
+              <span class="material-symbols-outlined text-accent text-[16px]">arrow_downward</span>
+              <span class="font-medium">${down.name}</span>
+            </div>
+            <div class="flex items-center gap-space-sm">
+              <span class="text-outline">Storage: ${down.storage}</span>
+              <span class="px-space-xs py-0.5 rounded bg-accent/20 text-accent text-label-sm">DOWNSTREAM</span>
+            </div>
+          `;
+          item.addEventListener("click", () => selectNode(down.id));
+          dConnectedList.appendChild(item);
+        });
+      }
+
+      // Ensure drawer is open
+      drawer.classList.remove("translate-x-full");
+    }
+
+    function highlightConnections(nodeId) {
+      const data = reservoirData[nodeId];
+      const upstreamIds = data ? data.upstream.map(u => u.id) : [];
+      const downstreamIds = data ? data.downstream.map(d => d.id) : [];
+
+      // Update edges
+      edges.forEach(edge => {
+        const from = edge.getAttribute("data-from");
+        const to = edge.getAttribute("data-to");
+
+        if (from === nodeId || to === nodeId) {
+          edge.setAttribute("stroke", "url(#flowGradActive)");
+          edge.setAttribute("stroke-width", "3.5");
+          edge.setAttribute("opacity", "1");
+        } else {
+          edge.setAttribute("stroke", "#3b4949");
+          edge.setAttribute("stroke-width", "1.2");
+          edge.setAttribute("opacity", "0.25");
+        }
+      });
+
+      // Update nodes
+      nodes.forEach(node => {
+        const nid = node.getAttribute("data-id");
+        const halo = node.querySelector(".node-halo");
+        const ring = node.querySelector(".node-ring");
+
+        if (nid === nodeId) {
+          node.style.opacity = "1";
+          if (halo) halo.setAttribute("fill-opacity", "0.35");
+          if (ring) {
+            ring.setAttribute("stroke", "#48efef");
+            ring.setAttribute("stroke-width", "3");
+          }
+        } else if (upstreamIds.includes(nid)) {
+          node.style.opacity = "1";
+          if (halo) halo.setAttribute("fill-opacity", "0.2");
+          if (ring) {
+            ring.setAttribute("stroke", "#7bd0ff");
+            ring.setAttribute("stroke-width", "2");
+          }
+        } else if (downstreamIds.includes(nid)) {
+          node.style.opacity = "1";
+          if (halo) halo.setAttribute("fill-opacity", "0.25");
+          if (ring) {
+            ring.setAttribute("stroke", "#26dcdd");
+            ring.setAttribute("stroke-width", "2");
+          }
+        } else {
+          node.style.opacity = "0.35";
+          if (ring) ring.setAttribute("stroke-width", "1.5");
+        }
+      });
+    }
+
+    function selectNode(nodeId) {
+      if (!reservoirData[nodeId]) return;
+      activeNodeId = nodeId;
+      highlightConnections(nodeId);
+      updateDrawer(nodeId);
+    }
+
+    
+    // Trace Flow Logic
+    const btnTraceFlow = document.getElementById("btn-trace-flow");
+    if (btnTraceFlow) {
+        btnTraceFlow.addEventListener("click", () => {
+            const data = reservoirData[activeNodeId];
+            if (!data) return;
+            
+            // Highlight only the edges that flow to or from the selected node strongly
+            edges.forEach(edge => {
+                const from = edge.getAttribute("data-from");
+                const to = edge.getAttribute("data-to");
+
+                if (from === activeNodeId || to === activeNodeId) {
+                    edge.setAttribute("stroke", "#4dd0e1");
+                    edge.setAttribute("stroke-width", "4");
+                    edge.setAttribute("opacity", "1");
+                    edge.style.animation = "gnn-flow 0.5s linear infinite"; // Fast flow
+                    edge.style.filter = "url(#glow-cyan)";
+                } else {
+                    edge.setAttribute("stroke", "#3b4949");
+                    edge.setAttribute("stroke-width", "1");
+                    edge.setAttribute("opacity", "0.1");
+                    edge.style.animation = "none";
+                    edge.style.filter = "none";
+                }
+            });
+            btnTraceFlow.innerHTML = '<span class="material-symbols-outlined text-[16px] text-accent">done</span><span class="text-accent">Tracing...</span>';
+            setTimeout(() => {
+                btnTraceFlow.innerHTML = '<span class="material-symbols-outlined text-[16px] text-accent">water_drop</span><span>Trace Flow Connections</span>';
+                highlightConnections(activeNodeId); // reset to normal highlight
+            }, 2000);
+        });
+    }
+
+    
+    // Search Bar Logic
+    const hSearchInput = document.getElementById("hero-search-input");
+    const hSearchDropdown = document.getElementById("hero-search-dropdown");
+    
+    function populateSearchDropdown(filterText = "") {
+        hSearchDropdown.innerHTML = "";
+        const lowerFilter = filterText.toLowerCase();
+        let count = 0;
+        
+        Object.values(reservoirData).forEach(res => {
+            if (res.name.toLowerCase().includes(lowerFilter) || res.basin.toLowerCase().includes(lowerFilter)) {
+                count++;
+                const item = document.createElement("div");
+                item.className = "px-space-md py-space-sm hover:bg-surface-bright cursor-pointer flex flex-col border-b border-outline-variant/30 last:border-0 transition-colors";
+                item.innerHTML = `
+                    <span class="text-accent font-medium">${res.name}</span>
+                    <span class="text-outline text-[10px] uppercase tracking-wider mt-0.5">${res.basin}</span>
+                `;
+                item.addEventListener("click", () => {
+                    hSearchInput.value = res.name;
+                    hSearchDropdown.classList.add("hidden");
+                    
+                    // Select node and trace flow
+                    selectNode(res.id);
+                    
+                    // Automatically trigger the Trace Flow button logic for visual flair
+                    const btnTraceFlow = document.getElementById("btn-trace-flow");
+                    if (btnTraceFlow) {
+                        btnTraceFlow.click();
+                    }
+                });
+                hSearchDropdown.appendChild(item);
+            }
+        });
+        
+        if (count === 0) {
+            hSearchDropdown.innerHTML = `<div class="px-space-md py-space-sm text-outline text-label-sm">No reservoirs found.</div>`;
+        }
+    }
+    
+    const hSearchArrow = document.getElementById("hero-search-arrow");
+    
+    if (hSearchInput && hSearchDropdown) {
+        hSearchInput.addEventListener("focus", () => {
+            if (hSearchArrow) hSearchArrow.style.transform = "translateY(-50%) rotate(180deg)";
+            populateSearchDropdown(hSearchInput.value);
+            hSearchDropdown.classList.remove("hidden");
+        });
+        
+        hSearchInput.addEventListener("input", (e) => {
+            populateSearchDropdown(e.target.value);
+        });
+        
+        // Hide dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!hSearchInput.contains(e.target) && !hSearchDropdown.contains(e.target)) {
+                hSearchDropdown.classList.add("hidden");
+                if (hSearchArrow) hSearchArrow.style.transform = "translateY(-50%) rotate(0deg)";
+            }
+        });
+        
+        // Also hide when option selected
+        hSearchDropdown.addEventListener("click", () => {
+            if (hSearchArrow) hSearchArrow.style.transform = "translateY(-50%) rotate(0deg)";
+        });
+    }
+
+    // Node Click & Hover bindings
+    nodes.forEach(node => {
+      const nid = node.getAttribute("data-id");
+
+      node.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectNode(nid);
+      });
+
+      node.addEventListener("mouseenter", (e) => {
+        const d = reservoirData[nid];
+        if (!d) return;
+
+        document.getElementById("tt-title").textContent = d.name;
+        document.getElementById("tt-basin").textContent = d.basin;
+        document.getElementById("tt-storage").textContent = d.storage;
+        document.getElementById("tt-up").textContent = d.upstream.length > 0 ? d.upstream.map(u => u.name.split(' ')[0]).join(', ') : 'None';
+        document.getElementById("tt-down").textContent = d.downstream.length > 0 ? d.downstream.map(u => u.name.split(' ')[0]).join(', ') : 'Terminal';
+
+        tooltip.classList.remove("hidden");
+      });
+
+      node.addEventListener("mousemove", (e) => {
+        const rect = svgCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left + 16;
+        const y = e.clientY - rect.top + 16;
+        tooltip.style.left = `${Math.min(x, rect.width - 240)}px`;
+        tooltip.style.top = `${Math.min(y, rect.height - 130)}px`;
+      });
+
+      node.addEventListener("mouseleave", () => {
+        tooltip.classList.add("hidden");
+      });
+    });
+
+    // Drawer close
+    closeBtn.addEventListener("click", () => {
+      drawer.classList.add("translate-x-full");
+    });
+
+    // Reset view
+    resetBtn.addEventListener("click", () => {
+      selectNode("srisailam");
+    });
+
+    // Zoom buttons dummy feedback
+    const zoomIn = document.getElementById("btn-zoom-in");
+    const zoomOut = document.getElementById("btn-zoom-out");
+    let currentScale = 1;
+    zoomIn.addEventListener("click", () => {
+      currentScale = Math.min(1.4, currentScale + 0.1);
+      svgCanvas.style.transform = `scale(${currentScale})`;
+      svgCanvas.style.transition = "transform 0.3s ease";
+    });
+    zoomOut.addEventListener("click", () => {
+      currentScale = Math.max(0.8, currentScale - 0.1);
+      svgCanvas.style.transform = `scale(${currentScale})`;
+      svgCanvas.style.transition = "transform 0.3s ease";
+    });
+
+    // Segmented toggle
+    const btnGraph = document.getElementById("view-mode-graph");
+    const btnTerrain = document.getElementById("view-mode-terrain");
+    btnTerrain.addEventListener("click", () => {
+      btnTerrain.className = "px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider bg-accent text-on-primary font-semibold transition-all";
+      btnGraph.className = "px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-accent hover:bg-surface-variant transition-all";
+      document.querySelector(".basin-veins").classList.remove("opacity-25");
+      document.querySelector(".basin-veins").classList.add("opacity-80");
+    });
+    btnGraph.addEventListener("click", () => {
+      btnGraph.className = "px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider bg-accent text-on-primary font-semibold transition-all";
+      btnTerrain.className = "px-space-md py-space-xs rounded font-label-sm text-label-sm uppercase tracking-wider text-outline hover:text-accent hover:bg-surface-variant transition-all";
+      document.querySelector(".basin-veins").classList.remove("opacity-80");
+      document.querySelector(".basin-veins").classList.add("opacity-25");
+    });
+
+    // Initial highlight for Srisailam
+    highlightConnections("srisailam");
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest py-space-lg"><div class="w-full px-gutter-desktop flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-sm text-label-sm uppercase"><div class="flex items-center gap-space-md"><span>EARTH RES-09 OBSERVATION MESH</span><span class="text-outline-variant">|</span><span>GRAPH NEURAL SPATIAL ENGINE v3.4</span></div><span>© 2026 GNN-RESERVOIRNET INTELLIGENCE LABS</span></div></footer>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("page-transition-enter");
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.body.classList.remove("page-transition-enter");
+                document.body.classList.add("page-transition-active");
+            });
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') && (link.getAttribute('href').endsWith('.html') || link.getAttribute('href').endsWith('.txt'))) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href');
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 300);
+                });
+            }
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("page-transition-enter");
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.body.classList.remove("page-transition-enter");
+                document.body.classList.add("page-transition-active");
+            });
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') && (link.getAttribute('href').endsWith('.html') || link.getAttribute('href').endsWith('.txt'))) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href');
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 300);
+                });
+            }
+        });
+    });
+</script>
+</body></html>

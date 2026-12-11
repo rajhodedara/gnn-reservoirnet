@@ -22,18 +22,15 @@ EVAL_RES_PATH = "runs/evaluation_metrics_per_reservoir.csv"
 XAI_REPORT_PATH = "runs/explainability_report.json"
 CHECKPOINT_PATH = "runs/best_model_finetune.pt"
 
-@st.cache_data
 def load_config():
     with open(CONFIG_PATH, "r") as f:
         return yaml.safe_load(f)
 
-@st.cache_data
 def load_csv(path):
     if os.path.exists(path):
         return pd.read_csv(path)
     return None
 
-@st.cache_data
 def load_json(path):
     if os.path.exists(path):
         with open(path, "r") as f:
@@ -41,6 +38,9 @@ def load_json(path):
     return None
 
 config = load_config()
+if "data" in config and "reservoirs_file" in config["data"]:
+    with open(config["data"]["reservoirs_file"], "r") as f:
+        config["reservoirs"] = yaml.safe_load(f)["reservoirs"]
 
 tab1, tab2, tab3 = st.tabs(["📊 Model Evaluation", "🔮 Forecast Explorer", "🧠 Explainability (XAI)"])
 
@@ -96,43 +96,11 @@ with tab2:
     st.header("Forecast Explorer")
     st.markdown("Pick a batch from the validation set and visualize the multi-week inflow forecasts.")
     
-    @st.cache_resource
-    def get_model_and_data():
-        from main import build_datasets, build_reservoir_graph
-        from src.models.reservoir_gnn import ReservoirGNN
-        
-        # We must set device to CPU for Streamlit to prevent GPU OOM on multiple refreshes
-        device = torch.device("cpu")
-        
-        with open(config["data"]["reservoirs_file"], "r") as f:
-            config["reservoirs"] = yaml.safe_load(f)
-            
-        # Graph
-        graph = build_reservoir_graph(config["reservoirs"], config["graph"])
-        
-        # Data
-        _, val_loader, normalizer = build_datasets(config, graph)
-        
-        # Model
-        # Dynamically set config values like in main.py
-        config["model"]["tcn_in_channels"] = 6
-        config["model"]["climate_input"] = val_loader.dataset.climate.shape[1]
-        
-        model = ReservoirGNN(config=config["model"])
-        if os.path.exists(CHECKPOINT_PATH):
-            state_dict = torch.load(CHECKPOINT_PATH, map_location=device)
-            model.load_state_dict(state_dict)
-            
-        model.to(device)
-        model.eval()
-        
-        return model, val_loader, graph, normalizer, device
-        
+    from backend.inference_service import get_reservoir_names, get_max_batches, get_forecast
+    
     try:
-        model, val_loader, graph, normalizer, device = get_model_and_data()
-        
-        reservoirs = config.get("reservoirs", [])
-        reservoir_names = [res["id"] for res in reservoirs]
+        reservoir_names = get_reservoir_names()
+        max_batch = get_max_batches()
         
         col_res, col_batch = st.columns(2)
         with col_res:
@@ -140,53 +108,26 @@ with tab2:
             res_idx = reservoir_names.index(selected_res_name)
             
         with col_batch:
-            # For simplicity, we just extract one batch 
-            # In a real scenario, we'd allow selecting specific dates
-            batch_num = st.number_input("Validation Batch Number", min_value=0, max_value=len(val_loader)-1, value=0)
+            batch_num = st.number_input("Validation Batch Number", min_value=0, max_value=max_batch, value=0)
             
         if st.button("Run Inference"):
             with st.spinner("Running forward pass..."):
-                # Get the specific batch
-                for i, batch in enumerate(val_loader):
-                    if i == batch_num:
-                        break
-                        
-                node_features = batch['node_features'].to(device)
-                climate_indices = batch['climate_indices'].to(device)
-                targets = batch['targets'].to(device)
-                edge_index = graph.edge_index.to(device)
                 
-                with torch.no_grad():
-                    predictions = model(node_features, climate_indices, edge_index)
+                # Use extracted inference service
+                forecast_data = get_forecast(batch_num, res_idx)
                 
-                # Take the first sample in the batch
-                sample_idx = 0
-                
-                # Predictions shape: (batch, nodes, weeks, quantiles)
-                # Targets shape: (batch, nodes, weeks)
-                pred_sample = predictions[sample_idx, res_idx].cpu().numpy() # (weeks, 3)
-                target_sample = targets[sample_idx, res_idx].cpu().numpy()   # (weeks,)
-                
-                # Unscale predictions if normalizer is available
-                if normalizer is not None and "inflow_mean" in normalizer:
-                    mean = normalizer["inflow_mean"].cpu().numpy()[res_idx]
-                    std = normalizer["inflow_std"].cpu().numpy()[res_idx]
-                    
-                    pred_sample = (pred_sample * std) + mean
-                    target_sample = (target_sample * std) + mean
-                    
-                    # ReLU to prevent negative inflows
-                    pred_sample = np.maximum(pred_sample, 0.0)
-                    target_sample = np.maximum(target_sample, 0.0)
-                
-                weeks = np.arange(1, len(target_sample) + 1)
+                weeks = forecast_data["weeks"]
+                p10 = forecast_data["p10"]
+                p50 = forecast_data["p50"]
+                p90 = forecast_data["p90"]
+                target_sample = forecast_data["ground_truth"]
                 
                 fig_forecast = go.Figure()
                 
                 # Add P90 and P10 (uncertainty band)
                 fig_forecast.add_trace(go.Scatter(
                     x=np.concatenate([weeks, weeks[::-1]]),
-                    y=np.concatenate([pred_sample[:, 2], pred_sample[:, 0][::-1]]),
+                    y=np.concatenate([p90, p10[::-1]]),
                     fill='toself',
                     fillcolor='rgba(0,176,246,0.2)',
                     line=dict(color='rgba(255,255,255,0)'),
@@ -197,7 +138,7 @@ with tab2:
                 
                 # Add P50 (Median)
                 fig_forecast.add_trace(go.Scatter(
-                    x=weeks, y=pred_sample[:, 1],
+                    x=weeks, y=p50,
                     mode='lines+markers',
                     line=dict(color='rgb(0,176,246)', width=3),
                     name='Predicted (Median)'

@@ -31,6 +31,8 @@ class IGExplainer:
         # Assuming output is (batch, num_nodes, horizons, quantiles) or similar
         # We attribute for a specific node/horizon (can be customized)
         out = self.model(node_features, climate_indices, self.edge_index)
+        if isinstance(out, tuple):
+            out = out[0]
         # Assuming we want to attribute the median prediction (index 1 if 0.1, 0.5, 0.9)
         # of the first horizon (target_idx) and sum over nodes for global feature attribution
         return out[..., self.target_idx, 1].sum(dim=1)
