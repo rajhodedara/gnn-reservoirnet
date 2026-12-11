@@ -108,6 +108,8 @@ class APIService {
     }
 }
 
+window.APIService = APIService;
+
 // Global state for sharing between components if needed
 window.AppState = {
     currentBatch: 0,

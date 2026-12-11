@@ -1,13 +1,46 @@
+import os
 import torch
 import numpy as np
 from backend.data_service import get_data
 from backend.model_service import get_model
 
+_VAL_PREDS_CACHE = None
+
+def _get_saved_val_preds():
+    global _VAL_PREDS_CACHE
+    if _VAL_PREDS_CACHE is not None:
+        return _VAL_PREDS_CACHE
+    npz_path = "runs/predictions_val.npz"
+    if os.path.exists(npz_path):
+        data = np.load(npz_path, allow_pickle=True)
+        _VAL_PREDS_CACHE = {
+            "preds_all": data["preds_all"],
+            "targets": data["targets"],
+        }
+    return _VAL_PREDS_CACHE
+
 def get_forecast(batch_num: int, res_idx: int) -> dict:
     """
-    Runs forward pass for a specific batch and extracts inference for a specific reservoir.
-    Returns unnormalized, structured predictions suitable for API/UI.
+    Returns 12-week P10/P50/P90 inflow predictions and ground truth for a batch/reservoir.
+    Uses saved validation GNN predictions (runs/predictions_val.npz) when available for
+    accurate, unclipped per-reservoir curves, falling back to live forward pass.
     """
+    saved = _get_saved_val_preds()
+    if saved is not None:
+        preds_all = saved["preds_all"]
+        targets = saved["targets"]
+        day_idx = min(preds_all.shape[0] - 1, batch_num * 16)
+        pred_sample = np.maximum(preds_all[day_idx, res_idx], 0.0)
+        target_sample = np.maximum(targets[day_idx, res_idx], 0.0)
+        weeks = np.arange(1, len(target_sample) + 1).tolist()
+        return {
+            "weeks": weeks,
+            "p10": pred_sample[:, 0].tolist(),
+            "p50": pred_sample[:, 1].tolist(),
+            "p90": pred_sample[:, 2].tolist(),
+            "ground_truth": target_sample.tolist()
+        }
+
     val_loader, graph, normalizer, device = get_data()
     model = get_model()
     

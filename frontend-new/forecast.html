@@ -5,8 +5,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="web_standard" name="shell-type"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
+        html { background-color: #141313; }
         .page-transition-enter {
             opacity: 0;
             transform: translateY(8px);
@@ -75,10 +76,10 @@
                 "body-lg": ["Manrope", "sans-serif"],
                 "label-sm": ["Manrope", "sans-serif"],
                 "label-md": ["Manrope", "sans-serif"],
-                "headline-sm": ["Noto Serif", "serif"],
-                "headline-md": ["Noto Serif", "serif"],
-                "headline-lg": ["Noto Serif", "serif"],
-                "display-lg": ["Noto Serif", "serif"],
+                "headline-sm": ["Manrope", "sans-serif"],
+                "headline-md": ["Manrope", "sans-serif"],
+                "headline-lg": ["Manrope", "sans-serif"],
+                "display-lg": ["Manrope", "sans-serif"],
                 "mono-data": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
         },
         "spacing": {
@@ -111,26 +112,26 @@
 <div class="flex items-center gap-2 shrink-0">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
     <div class="flex flex-col">
-        <span class="text-sm font-bold tracking-tight text-accent leading-none" style="font-family: 'Manrope', sans-serif;">GNN-RESERVOIRNET</span>
-        <span class="text-[9px] text-accent-secondary tracking-widest uppercase leading-tight mt-0.5" style="font-family: 'Manrope', sans-serif;">Reservoir Intelligence</span>
+        <span class="text-sm font-bold tracking-tight text-primary leading-none" style="font-family: 'Manrope', sans-serif;">GNN-RESERVOIRNET</span>
+        <span class="text-[9px] text-secondary tracking-widest uppercase leading-tight mt-0.5" style="font-family: 'Manrope', sans-serif;">Reservoir Intelligence</span>
     </div>
 </div>
 <div class="hidden lg:flex gap-6 items-center" style="font-family: 'Manrope', sans-serif;">
-<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="template.html">Overview</a>
-<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="network.html">Network</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="template.html">Overview</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="network.html">Network</a>
 <a class="text-accent text-sm font-medium border-b border-accent pb-1" href="forecast.html">Forecasts</a>
-<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="climate.html">Climate</a>
-<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="explain.html">Explainability</a>
-<a class="text-accent-secondary text-sm font-medium hover:text-accent transition-colors duration-200" href="#">Performance</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="climate.html">Climate</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="explain.html">Explainability</a>
+<a class="text-secondary text-sm font-medium hover:text-primary transition-colors duration-200" href="#">Performance</a>
 
 </div>
 <div class="hidden md:flex gap-6 items-center">
 <div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded">
     <div class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></div>
-    <span class="text-[10px] font-semibold text-accent tracking-wider uppercase" style="font-family: 'Manrope', sans-serif;">Model Ready</span>
+    <span class="text-[10px] font-semibold text-primary tracking-wider uppercase" style="font-family: 'Manrope', sans-serif;">Model Ready</span>
 </div>
 <div class="relative">
-    <input type="text" placeholder="Search reservoir..." class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-4 pr-4 text-xs text-accent placeholder:text-accent-secondary focus:outline-none focus:border-outline w-48 transition-colors" style="font-family: 'Manrope', sans-serif;">
+    <input type="text" placeholder="Search reservoir..." class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-4 pr-4 text-xs text-primary placeholder:text-secondary focus:outline-none focus:border-outline w-48 transition-colors" style="font-family: 'Manrope', sans-serif;">
 </div>
 </div>
 <button class="lg:hidden p-2 text-accent">
@@ -183,10 +184,10 @@
 <option class="bg-surface-container-high text-on-surface" value="2">Almatti</option>
 <option class="bg-surface-container-high text-on-surface" value="3">Tungabhadra</option>
 <option class="bg-surface-container-high text-on-surface" value="4">Mettur</option>
-<option class="bg-surface-container-high text-on-surface" value="5">KRS</option>
+<option class="bg-surface-container-high text-on-surface" value="5">Krishnaraja Sagara</option>
 <option class="bg-surface-container-high text-on-surface" value="6">Jayakwadi</option>
 <option class="bg-surface-container-high text-on-surface" value="7">Ujjani</option>
-<option class="bg-surface-container-high text-on-surface" value="8">Koyna</option>
+<option class="bg-surface-container-high text-on-surface" value="8">Sardar Sarovar</option>
 <option class="bg-surface-container-high text-on-surface" value="9">Ukai</option>
 </select>
 <!-- Removed custom expand_more icon to prevent double arrows -->
@@ -197,7 +198,7 @@
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FORECAST HORIZON</span>
 <div class="flex items-center gap-4 mt-1">
 <button id="btn-dec-weeks" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center transition-colors text-on-surface hover:text-accent border border-outline-variant/30 shadow-sm"><span class="material-symbols-outlined text-[18px]">remove</span></button>
-<span id="weeks-display" class="font-headline-sm text-[15px] text-on-surface font-semibold flex-1 text-center">6 Weeks</span>
+<span id="weeks-display" class="font-headline-sm text-[15px] text-on-surface font-semibold flex-1 text-center">12 Weeks</span>
 <button id="btn-inc-weeks" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center transition-colors text-on-surface hover:text-accent border border-outline-variant/30 shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span></button>
 </div>
 </div>
@@ -272,17 +273,17 @@
 <!-- Subtle Shading for Historical Baseline Region (Left of Today marker at x=200) -->
 <rect fill="#181c20" height="285" opacity="0.6" width="150" x="50" y="20"></rect>
 <!-- Horizontal Gridlines & Y-Axis Scale -->
-<g class="text-[11px] font-mono-data fill-outline opacity-60">
+<g id="forecast-y-labels" class="text-[11px] font-mono-data fill-outline opacity-70">
 <line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="35" y2="35"></line>
-<text x="12" y="39">4000</text>
+<text id="y-tick-4" x="8" y="39">4000</text>
 <line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="105" y2="105"></line>
-<text x="12" y="109">3000</text>
+<text id="y-tick-3" x="8" y="109">3000</text>
 <line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="175" y2="175"></line>
-<text x="12" y="179">2000</text>
+<text id="y-tick-2" x="8" y="179">2000</text>
 <line stroke="#262a2f" stroke-dasharray="2 4" stroke-width="1" x1="50" x2="800" y1="245" y2="245"></line>
-<text x="12" y="249">1000</text>
+<text id="y-tick-1" x="8" y="249">1000</text>
 <line stroke="#31353a" stroke-width="1" x1="50" x2="800" y1="305" y2="305"></line>
-<text x="32" y="309">0</text>
+<text id="y-tick-0" x="32" y="309">0</text>
 </g>
 <!-- P10-P90 Uncertainty Envelope (Translucent blue-to-violet fill, widening significantly Weeks 8-12) -->
 <polygon id="forecast-svg-envelope" fill="url(#uncertaintyEnvelopeGrad)" points="
@@ -311,31 +312,11 @@
 <polyline id="forecast-svg-p90" fill="none" points="200,238 260,220 325,195 390,160 455,128 520,95 585,120 650,150 715,178 800,195" stroke="#818cf8" stroke-dasharray="3 3" stroke-opacity="0.6" stroke-width="1.2"></polyline>
 <!-- P10 Lower Bound Subtle Dash -->
 <polyline id="forecast-svg-p10" fill="none" points="200,238 260,240 325,236 390,230 455,225 520,220 585,238 650,255 715,275 800,295" stroke="#818cf8" stroke-dasharray="3 3" stroke-opacity="0.6" stroke-width="1.2"></polyline>
-<!-- Historical / Actual Inflow (Warm Muted Amber / Off-White Line up to TODAY marker at x=200) -->
-<path d="M 55,258 Q 125,264 200,238" fill="none" opacity="0.9" stroke="#f59e0b" stroke-linecap="round" stroke-width="2.5"></path>
-<circle cx="55" cy="258" fill="#f59e0b" r="3.5"></circle>
-<circle cx="125" cy="264" fill="#f59e0b" r="3.5"></circle>
-<circle cx="200" cy="238" fill="#f59e0b" r="3.5"></circle>
+<!-- Observed Ground Truth Inflow -->
+<path id="forecast-gt-path" d="" fill="none" opacity="0.85" stroke="#f59e0b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 3"></path>
 <!-- P50 Vibrant Cyan Median Forecast Curve -->
-<path id="forecast-svg-p50" d="M 200,238 Q 280,228 350,205 T 510,156 T 640,198 T 800,245" fill="none" stroke="url(#cyanP50Grad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
-<circle cx="260" cy="228" fill="#48efef" r="3"></circle>
-<circle cx="325" cy="210" fill="#48efef" r="3"></circle>
-<circle cx="390" cy="188" fill="#48efef" r="3.5"></circle>
-<circle cx="455" cy="170" fill="#48efef" r="3.5"></circle>
-<circle cx="520" cy="156" fill="#56f9f9" r="4.5" stroke="#101418" stroke-width="2"></circle>
-<circle cx="585" cy="176" fill="#48efef" r="3.5"></circle>
-<circle cx="650" cy="198" fill="#48efef" r="3"></circle>
-<circle cx="715" cy="222" fill="#48efef" r="3"></circle>
-<circle cx="800" cy="245" fill="#48efef" r="3.5"></circle>
-<!-- TODAY Vertical Divider Marker at x = 200 (Between Week 3 and Week 4) -->
-<line opacity="0.85" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1.5" x1="200" x2="200" y1="20" y2="305"></line>
-<rect fill="#1c2024" height="16" rx="2" stroke="#f59e0b" stroke-width="1" width="40" x="180" y="16"></rect>
-<text fill="#f59e0b" font-family="Geist" font-size="9" font-weight="600" letter-spacing="0.08em" text-anchor="middle" x="200" y="28">TODAY</text>
-<!-- Week 6 Crosshair (x = 390) -->
-<line opacity="0.6" stroke="#48efef" stroke-dasharray="2 2" stroke-width="1.2" x1="390" x2="390" y1="35" y2="305"></line>
-<circle cx="390" cy="160" fill="#ffffff" r="3"></circle>
-<circle cx="390" cy="188" fill="#48efef" r="5" stroke="#101418" stroke-width="2"></circle>
-<circle cx="390" cy="230" fill="#ffffff" r="3"></circle>
+<path id="forecast-svg-p50" d="M 55,238 L 800,245" fill="none" stroke="url(#cyanP50Grad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+<g id="forecast-p50-dots"></g>
 <!-- X-Axis Labels (Week 1 to Week 12) -->
 <g class="text-[11px] font-mono-data fill-outline opacity-80" text-anchor="middle">
 <text x="55" y="325">Week 1</text>
@@ -352,24 +333,24 @@
 <text x="790" y="325">Week 12</text>
 </g>
 </svg>
-<!-- Single Pinned Inspection Tooltip at Week 6 -->
-<div class="absolute left-[45%] top-[15%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-10 w-48">
+<!-- Single Pinned Inspection Tooltip (Defaults to Week 6, updates on dot hover) -->
+<div class="absolute left-[45%] top-[12%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-10 w-48">
 <div class="flex items-center justify-between font-mono-data text-[11px] pb-1 border-b border-outline-variant/30">
-<span class="text-accent font-semibold">Week 6</span>
+<span id="chart-callout-week" class="text-accent font-semibold">Week 6</span>
 <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
 </div>
 <div class="font-mono-data text-[12px] mt-1.5 flex flex-col gap-1">
 <div class="flex justify-between items-center">
 <span class="text-on-surface-variant text-[11px]">P50:</span>
-<span class="font-semibold text-accent">1,840 m³/s</span>
+<span id="chart-callout-p50" class="font-semibold text-accent">-- m³/s</span>
 </div>
 <div class="flex justify-between items-center">
 <span class="text-outline text-[11px]">P10:</span>
-<span class="text-on-surface">1,220 m³/s</span>
+<span id="chart-callout-p10" class="text-on-surface">-- m³/s</span>
 </div>
 <div class="flex justify-between items-center">
 <span class="text-outline text-[11px]">P90:</span>
-<span class="text-on-surface">2,900 m³/s</span>
+<span id="chart-callout-p90" class="text-on-surface">-- m³/s</span>
 </div>
 </div>
 </div></div>
@@ -386,29 +367,29 @@
 <div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CONFIDENCE</span>
 <div class="mt-1 flex items-baseline gap-2">
-<span class="font-display-lg text-[36px] font-semibold text-accent leading-none">78%</span>
-<span class="font-mono-data text-[11px] text-outline">High Ensemble Agreement</span>
+<span id="sig-conf-pct" class="font-display-lg text-[36px] font-semibold text-accent leading-none">--%</span>
+<span id="sig-conf-label" class="font-mono-data text-[11px] text-outline">Calculating...</span>
 </div>
 </div>
 <!-- Uncertainty -->
 <div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">UNCERTAINTY</span>
 <div class="mt-1.5 flex items-center gap-2">
-<span class="px-2 py-0.5 rounded bg-accent-secondary/15 text-accent-secondary text-[11px] font-mono-data font-semibold">Moderate</span>
-<span class="font-mono-data text-[11px] text-on-surface-variant">±18% dispersion band</span>
+<span id="sig-uncert-badge" class="px-2 py-0.5 rounded bg-accent-secondary/15 text-accent-secondary text-[11px] font-mono-data font-semibold">--</span>
+<span id="sig-uncert-text" class="font-mono-data text-[11px] text-on-surface-variant">-- dispersion band</span>
 </div>
 </div>
 <!-- Peak Inflow -->
 <div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">PEAK INFLOW</span>
-<div class="mt-1 font-headline-md text-headline-md text-on-surface font-semibold">Week 7</div>
-<div class="font-mono-data text-[12px] text-accent mt-0.5">2,980 m³/s crest projection</div>
+<div id="sig-peak-week" class="mt-1 font-headline-md text-headline-md text-on-surface font-semibold">--</div>
+<div id="sig-peak-val" class="font-mono-data text-[12px] text-accent mt-0.5">-- m³/s crest projection</div>
 </div>
 <!-- Forecast Range -->
 <div class="bg-surface-container-low p-space-md rounded border border-outline-variant/20">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">FORECAST RANGE</span>
-<div class="mt-1 font-mono-data text-[14px] text-on-surface font-semibold">1,220 — 2,900 m³/s</div>
-<div class="font-mono-data text-[11px] text-outline mt-0.5">P10 to P90 bounds at Week 6</div>
+<div id="sig-range-val" class="mt-1 font-mono-data text-[14px] text-on-surface font-semibold">-- — -- m³/s</div>
+<div id="sig-range-sub" class="font-mono-data text-[11px] text-outline mt-0.5">P10 to P90 bounds at Peak</div>
 </div>
 </div>
 <!-- Action Link at Bottom -->
@@ -426,7 +407,7 @@
 <div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P50 PEAK</span>
 <div class="my-2">
-<span class="font-headline-lg text-headline-lg font-mono-data text-accent font-semibold">1,840</span>
+<span id="stat-p50-peak" class="font-headline-lg text-headline-lg font-mono-data text-accent font-semibold">--</span>
 <span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
 </div>
 <span class="font-body-sm text-[12px] text-on-surface-variant">Expected Median Peak</span>
@@ -435,24 +416,24 @@
 <div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">PEAK WEEK</span>
 <div class="my-2">
-<span class="font-headline-lg text-headline-lg font-mono-data text-on-surface font-semibold">Week 7</span>
+<span id="stat-peak-week" class="font-headline-lg text-headline-lg font-mono-data text-on-surface font-semibold">--</span>
 </div>
 <span class="font-body-sm text-[12px] text-on-surface-variant">Hydrograph Crest</span>
 </div>
 <!-- Card 3 -->
 <div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P10</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P10 (AT PEAK)</span>
 <div class="my-2">
-<span class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">1,220</span>
+<span id="stat-p10-peak" class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">--</span>
 <span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
 </div>
 <span class="font-body-sm text-[12px] text-on-surface-variant">Lower-Bound Inflow</span>
 </div>
 <!-- Card 4 -->
 <div class="bg-surface-container p-space-md rounded border border-outline-variant/30 flex flex-col justify-between">
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P90</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">P90 (AT PEAK)</span>
 <div class="my-2">
-<span class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">2,900</span>
+<span id="stat-p90-peak" class="font-headline-lg text-headline-lg font-mono-data text-accent-secondary font-semibold">--</span>
 <span class="font-mono-data text-[12px] text-outline ml-1">m³/s</span>
 </div>
 <span class="font-body-sm text-[12px] text-on-surface-variant">Upper-Bound Inflow</span>
@@ -521,19 +502,19 @@
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-data">
 <div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
 <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">NETWORK ACTIVITY</span>
-<span class="text-[13px] font-semibold text-amber-400 mt-0.5">Elevated</span>
+<span id="mat-activity" class="text-[13px] font-semibold text-amber-400 mt-0.5">--</span>
 </div>
 <div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
 <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">PEAK WEEK</span>
-<span class="text-[13px] font-semibold text-accent-secondary mt-0.5">Week 7</span>
+<span id="mat-peak-week" class="text-[13px] font-semibold text-accent-secondary mt-0.5">--</span>
 </div>
 <div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
 <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">ELEVATED RESERVOIRS</span>
-<span class="text-[13px] font-semibold text-amber-400 mt-0.5">4 / 10</span>
+<span id="mat-elevated-count" class="text-[13px] font-semibold text-amber-400 mt-0.5">-- / 10</span>
 </div>
 <div class="bg-surface-container-low px-3 py-2 rounded border border-outline-variant/20 flex flex-col">
 <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">STRONGEST SIGNAL</span>
-<span class="text-[13px] font-semibold text-on-surface mt-0.5">Krishna Basin</span>
+<span id="mat-strongest-basin" class="text-[13px] font-semibold text-on-surface mt-0.5">--</span>
 </div>
 </div>
 </div>
@@ -541,23 +522,23 @@
 <div class="relative bg-surface-container-low rounded border border-outline-variant/20 p-space-md md:p-space-lg overflow-x-auto">
 <table class="w-full border-collapse font-mono-data text-[12px]">
 <thead>
-<tr class="text-outline text-left border-b border-outline-variant/30">
+<tr id="matrix-header-row" class="text-outline text-left border-b border-outline-variant/30">
 <th class="py-3 pr-4 font-semibold uppercase tracking-wider w-48 text-[12px]">Reservoir</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W01</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W02</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W03</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W04</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W05</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W06</th>
-<th class="py-3 px-1.5 text-center font-semibold text-amber-400 text-[12px]">W07</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W08</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W09</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W10</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W11</th>
-<th class="py-3 px-1.5 text-center font-medium text-[12px]">W12</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+1w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+2w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+3w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+4w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+5w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+6w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+7w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+8w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+9w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+10w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+11w</th>
+<th class="py-3 px-1.5 text-center font-medium text-[12px]">+12w</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-outline-variant/15 text-center">
+<tbody id="network-matrix-body" class="divide-y divide-outline-variant/15 text-center">
 <!-- 1. Srisailam (Target - Highlighted) -->
 <tr class="group hover:bg-surface-container-high/60 transition-colors">
 <td class="py-2.5 pr-4 text-left font-semibold text-accent flex items-center gap-2">
@@ -726,28 +707,28 @@
 </tr>
 </tbody>
 </table>
-<!-- Pinned Interaction Tooltip on Srisailam Week 7 -->
-<div class="absolute left-[54%] top-[10%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-10 w-52">
+<!-- Dynamic Matrix Cell Hover Tooltip -->
+<div id="mat-tooltip" class="hidden absolute left-[54%] top-[10%] bg-surface-container-highest/95 border border-accent/40 backdrop-blur-md px-3.5 py-2.5 rounded shadow-xl pointer-events-none z-20 w-52">
 <div class="flex items-center justify-between font-mono-data text-[11px] pb-1 border-b border-outline-variant/30">
-<span class="text-accent font-semibold">Srisailam · Week 7</span>
-<span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-400 font-bold uppercase">ELEVATED</span>
+<span id="mat-tt-title" class="text-accent font-semibold">--</span>
+<span id="mat-tt-badge" class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-400 font-bold uppercase">--</span>
 </div>
 <div class="font-mono-data text-[12px] mt-1.5 flex flex-col gap-1">
 <div class="flex justify-between items-center">
 <span class="text-outline text-[11px]">Forecast:</span>
-<span class="font-semibold text-accent">2,410 m³/s</span>
+<span id="mat-tt-fc" class="font-semibold text-accent">-- m³/s</span>
 </div>
 <div class="flex justify-between items-center">
 <span class="text-outline text-[11px]">Baseline:</span>
-<span class="text-on-surface">1,840 m³/s</span>
+<span id="mat-tt-base" class="text-on-surface">-- m³/s</span>
 </div>
 <div class="flex justify-between items-center">
 <span class="text-outline text-[11px]">Deviation:</span>
-<span class="text-amber-400 font-semibold">+31%</span>
+<span id="mat-tt-dev" class="text-amber-400 font-semibold">--%</span>
 </div>
 <div class="flex justify-between items-center pt-0.5 text-[10px] text-on-surface-variant border-t border-outline-variant/20">
 <span>Condition:</span>
-<span class="text-amber-300 font-medium">Elevated Inflow</span>
+<span id="mat-tt-cond" class="text-amber-300 font-medium">--</span>
 </div>
 </div>
 </div>
@@ -779,11 +760,11 @@
 <span class="material-symbols-outlined text-accent-secondary text-[18px]">cell_tower</span>
 <span class="font-mono-data text-[12px] font-semibold text-accent-secondary uppercase tracking-wider">NETWORK SIGNAL:</span>
 </div>
-<p class="font-body-sm text-[13px] text-on-surface">
-          Elevated conditions concentrate around weeks 6–8, with the strongest signal across the Krishna basin.
+<p id="mat-signal-text" class="font-body-sm text-[13px] text-on-surface">
+          Loading network-wide 12-week forecast distribution...
         </p>
 </div>
-<a class="shrink-0 px-4 py-2 rounded bg-surface-container-high border border-outline-variant/30 text-accent font-label-md text-label-md tracking-wider uppercase font-semibold flex items-center gap-2 hover:bg-surface-variant hover:text-accent-fixed transition-colors shadow-sm" data-path="network" href="#">
+<a class="shrink-0 px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant/40 text-primary font-sans text-xs tracking-wider uppercase font-semibold flex items-center gap-2 hover:bg-surface-variant hover:text-accent transition-colors shadow-sm" data-path="network" href="network.html">
 <span>VIEW NETWORK</span>
 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
@@ -846,7 +827,7 @@
 <section class="w-full px-gutter md:px-gutter-desktop py-space-md bg-surface-container-lowest">
 <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-space-md">
 <!-- Card 1: Network -->
-<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-accent/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="network" href="#">
+<a class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/40 hover:border-outline hover:bg-surface-container transition-all flex flex-col justify-between group" data-path="network" href="network.html">
 <div>
 <div class="flex items-center gap-2 mb-2">
 <span class="material-symbols-outlined text-accent text-[20px] group-hover:scale-105 transition-transform">hub</span>
@@ -862,7 +843,7 @@
 </div>
 </a>
 <!-- Card 2: Climate -->
-<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-secondary/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="climate" href="#">
+<a class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/40 hover:border-outline hover:bg-surface-container transition-all flex flex-col justify-between group" data-path="climate" href="climate.html">
 <div>
 <div class="flex items-center gap-2 mb-2">
 <span class="material-symbols-outlined text-accent-secondary text-[20px] group-hover:scale-105 transition-transform">cloud</span>
@@ -878,7 +859,7 @@
 </div>
 </a>
 <!-- Card 3: Explainability -->
-<a class="bg-surface-container p-space-md rounded border border-outline-variant/30 hover:border-accent/40 hover:bg-surface-container-high transition-all flex flex-col justify-between group" data-path="explainability" href="#">
+<a class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/40 hover:border-outline hover:bg-surface-container transition-all flex flex-col justify-between group" data-path="explainability" href="explain.html">
 <div>
 <div class="flex items-center gap-2 mb-2">
 <span class="material-symbols-outlined text-accent text-[20px] group-hover:scale-105 transition-transform">visibility</span>
@@ -907,108 +888,351 @@
 <div class="tracking-widest uppercase text-label-sm font-label-sm">© 2026 GNN-RESERVOIRNET INTELLIGENCE LABS</div>
 </div>
 </footer>
-<script src="api.js"></script>
+<script src="api.js?v=6"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Forecast Horizon Logic
+    const RESERVOIR_META = [
+        { idx: 0, id: "nagarjuna_sagar", name: "Nagarjuna Sagar", basin: "Krishna Basin" },
+        { idx: 1, id: "srisailam", name: "Srisailam", basin: "Krishna Basin" },
+        { idx: 2, id: "almatti", name: "Almatti", basin: "Krishna Basin" },
+        { idx: 3, id: "tungabhadra", name: "Tungabhadra", basin: "Krishna Basin" },
+        { idx: 4, id: "mettur", name: "Mettur", basin: "Cauvery Basin" },
+        { idx: 5, id: "krishnaraja_sagara", name: "Krishnaraja Sagara", basin: "Cauvery Basin" },
+        { idx: 6, id: "jayakwadi", name: "Jayakwadi", basin: "Godavari Basin" },
+        { idx: 7, id: "ujjani", name: "Ujjani", basin: "Krishna Basin" },
+        { idx: 8, id: "sardar_sarovar", name: "Sardar Sarovar", basin: "Narmada Basin" },
+        { idx: 9, id: "ukai", name: "Ukai", basin: "Tapi Basin" }
+    ];
+
     const decBtn = document.getElementById("btn-dec-weeks");
     const incBtn = document.getElementById("btn-inc-weeks");
     const weeksDisplay = document.getElementById("weeks-display");
-    
+    const runBtn = document.getElementById("btn-run-forecast");
+    const resSelect = document.getElementById("res-select");
+    const batchSelect = document.getElementById("batch-select");
+    const titleEl = document.getElementById("res-title-display");
+
+    // Populate W-00 .. W-22 validation windows
+    if (batchSelect) {
+        batchSelect.innerHTML = "";
+        for (let b = 0; b <= 22; b++) {
+            const opt = document.createElement("option");
+            opt.className = "bg-surface-container-high text-on-surface";
+            opt.value = String(b);
+            const tag = b === 0 ? " (Dry)" : b === 12 ? " (Early Monsoon)" : b === 18 ? " (Post-Monsoon)" : "";
+            opt.textContent = `W-${String(b).padStart(2, "0")}${tag}`;
+            batchSelect.appendChild(opt);
+        }
+        batchSelect.value = "18";
+    }
+
+    // Read ?res=...&batch=... from URL
+    const params = new URLSearchParams(window.location.search);
+    const resParam = params.get("res");
+    const batchParam = params.get("batch");
+    if (resParam && resSelect) {
+        const found = RESERVOIR_META.find(r => r.id === resParam || String(r.idx) === resParam);
+        if (found) resSelect.value = String(found.idx);
+    }
+    if (batchParam !== null && batchSelect) {
+        const bVal = parseInt(batchParam, 10);
+        if (!Number.isNaN(bVal) && bVal >= 0 && bVal <= 22) batchSelect.value = String(bVal);
+    }
+
     let currentData = null;
+    let currentWeeks = parseInt(weeksDisplay?.textContent, 10) || 12;
 
     const drawChart = (data, weeksToDraw) => {
-        if (!data || !data.weeks) return;
-        
-        const mapY = (val) => Math.max(20, Math.min(305, 305 - (val / 4000) * 270));
-        const xs = [55, 125, 200, 260, 325, 390, 455, 520, 585, 650, 715, 800];
-        
+        if (!data || !Array.isArray(data.p50) || data.p50.length === 0) return;
+        const n = Math.min(data.p50.length, Math.max(1, weeksToDraw));
+        const xs = [55, 125, 195, 260, 325, 390, 455, 520, 585, 650, 715, 800];
+
+        const p10Slice = (data.p10 || data.p50).slice(0, n).map(Number);
+        const p50Slice = data.p50.slice(0, n).map(Number);
+        const p90Slice = (data.p90 || data.p50).slice(0, n).map(Number);
+        const gtSlice = Array.isArray(data.ground_truth) ? data.ground_truth.slice(0, n).map(Number) : [];
+
+        const rawMax = Math.max(...p90Slice, ...p50Slice, ...gtSlice, 100);
+        const step = rawMax > 10000 ? 5000 : rawMax > 2000 ? 1000 : 250;
+        const yMax = Math.max(500, Math.ceil(rawMax / step) * step);
+
+        // Update Y-axis ticks dynamically
+        for (let t = 0; t <= 4; t++) {
+            const tickEl = document.getElementById(`y-tick-${t}`);
+            if (tickEl) {
+                const val = Math.round((yMax * t) / 4);
+                tickEl.textContent = val.toLocaleString("en-US");
+            }
+        }
+
+        const mapY = (val) => Math.max(25, Math.min(305, 305 - (Math.max(0, val) / yMax) * 270));
+
+        const p50Pts = [];
+        const p10Pts = [];
+        const p90Pts = [];
+        const gtPts = [];
+
+        for (let i = 0; i < n; i++) {
+            const x = xs[i];
+            p50Pts.push([x, mapY(p50Slice[i])]);
+            p10Pts.push(`${x},${mapY(p10Slice[i]).toFixed(1)}`);
+            p90Pts.push(`${x},${mapY(p90Slice[i]).toFixed(1)}`);
+            if (gtSlice.length > i) gtPts.push(`${i === 0 ? "M" : "L"} ${x},${mapY(gtSlice[i]).toFixed(1)}`);
+        }
+
         const p50Path = document.getElementById("forecast-svg-p50");
         const p10Path = document.getElementById("forecast-svg-p10");
         const p90Path = document.getElementById("forecast-svg-p90");
         const env = document.getElementById("forecast-svg-envelope");
-        
-        let p50d = `M ${xs[2]},${mapY(data.p50[2])}`;
-        let p10pts = [];
-        let p90pts = [];
-        
-        const maxIndex = Math.min(11, 2 + weeksToDraw);
-        
-        for (let i = 2; i <= maxIndex; i++) {
-            if (i > 2) p50d += ` L ${xs[i]},${mapY(data.p50[i])}`;
-            p10pts.push(`${xs[i]},${mapY(data.p10[i])}`);
-            p90pts.push(`${xs[i]},${mapY(data.p90[i])}`);
+        const gtPath = document.getElementById("forecast-gt-path");
+        const dotsGroup = document.getElementById("forecast-p50-dots");
+
+        if (p50Path) {
+            p50Path.setAttribute("d", p50Pts.map((pt, i) => `${i === 0 ? "M" : "L"} ${pt[0]},${pt[1].toFixed(1)}`).join(" "));
         }
-        
-        if (p50Path) p50Path.setAttribute("d", p50d);
-        if (p10Path) p10Path.setAttribute("points", p10pts.join(" "));
-        if (p90Path) p90Path.setAttribute("points", p90pts.join(" "));
-        
-        if (env) {
-            let envPts = [...p90pts, ...[...p10pts].reverse()];
-            env.setAttribute("points", envPts.join(" "));
+        if (p10Path) p10Path.setAttribute("points", p10Pts.join(" "));
+        if (p90Path) p90Path.setAttribute("points", p90Pts.join(" "));
+        if (env) env.setAttribute("points", [...p90Pts, ...[...p10Pts].reverse()].join(" "));
+        if (gtPath) gtPath.setAttribute("d", gtPts.join(" "));
+
+        const updateCallout = (idx) => {
+            const cw = document.getElementById("chart-callout-week");
+            const cp50 = document.getElementById("chart-callout-p50");
+            const cp10 = document.getElementById("chart-callout-p10");
+            const cp90 = document.getElementById("chart-callout-p90");
+            if (cw) cw.textContent = `Week ${idx + 1}`;
+            if (cp50) cp50.textContent = `${Math.round(p50Slice[idx]).toLocaleString("en-US")} m³/s`;
+            if (cp10) cp10.textContent = `${Math.round(p10Slice[idx]).toLocaleString("en-US")} m³/s`;
+            if (cp90) cp90.textContent = `${Math.round(p90Slice[idx]).toLocaleString("en-US")} m³/s`;
+        };
+
+        const defaultCalloutIdx = Math.min(n - 1, 5); // Week 6 by default
+        updateCallout(defaultCalloutIdx);
+
+        if (dotsGroup) {
+            dotsGroup.innerHTML = p50Pts.map((pt, i) =>
+                `<circle data-week-idx="${i}" class="cursor-pointer" cx="${pt[0]}" cy="${pt[1].toFixed(1)}" r="${i === defaultCalloutIdx ? 4.5 : 3.5}" fill="#4dd0e1" stroke="#141313" stroke-width="1.5"><title>Week ${i + 1}: P50 ${Math.round(p50Slice[i]).toLocaleString()} m³/s</title></circle>`
+            ).join("");
+            dotsGroup.querySelectorAll("circle").forEach(c => {
+                c.addEventListener("mouseenter", () => updateCallout(parseInt(c.getAttribute("data-week-idx"), 10)));
+            });
         }
 
-        // Update summary peak metric up to the drawn weeks
-        document.querySelectorAll(".font-headline-lg.font-mono-data.text-accent.font-semibold").forEach(el => {
-            const peak = Math.max(...data.p50.slice(2, maxIndex + 1));
-            el.textContent = peak.toLocaleString('en-US');
+        // Update 4 Summary Metric Cards
+        let peakIdx = 0;
+        for (let i = 1; i < p50Slice.length; i++) {
+            if (p50Slice[i] > p50Slice[peakIdx]) peakIdx = i;
+        }
+        const elP50 = document.getElementById("stat-p50-peak");
+        const elWeek = document.getElementById("stat-peak-week");
+        const elP10 = document.getElementById("stat-p10-peak");
+        const elP90 = document.getElementById("stat-p90-peak");
+
+        if (elP50) elP50.textContent = Math.round(p50Slice[peakIdx]).toLocaleString("en-US");
+        if (elWeek) elWeek.textContent = `Week ${peakIdx + 1}`;
+        if (elP10) elP10.textContent = Math.round(p10Slice[peakIdx]).toLocaleString("en-US");
+        if (elP90) elP90.textContent = Math.round(p90Slice[peakIdx]).toLocaleString("en-US");
+
+        // Update FORECAST SIGNAL side panel dynamically (horizon-averaged dispersion)
+        const p50Peak = p50Slice[peakIdx];
+        const p10Peak = p10Slice[peakIdx];
+        const p90Peak = p90Slice[peakIdx];
+        const avgSpread = p90Slice.reduce((acc, v, i) => acc + Math.max(0, (v - p10Slice[i]) / 2), 0) / n;
+        const avgP50 = p50Slice.reduce((acc, v) => acc + v, 0) / n;
+        const normSpread = avgSpread / Math.max(1, avgP50 + avgSpread); // bounded 0..1
+        const dispersionPct = Math.min(180, Math.round((avgSpread / (avgP50 + 400)) * 100));
+        const confPct = Math.max(52, Math.min(93, Math.round(94 - normSpread * 44)));
+
+        const sigConfPct = document.getElementById("sig-conf-pct");
+        const sigConfLbl = document.getElementById("sig-conf-label");
+        const sigUncBadge = document.getElementById("sig-uncert-badge");
+        const sigUncText = document.getElementById("sig-uncert-text");
+        const sigPeakWeek = document.getElementById("sig-peak-week");
+        const sigPeakVal = document.getElementById("sig-peak-val");
+        const sigRangeVal = document.getElementById("sig-range-val");
+        const sigRangeSub = document.getElementById("sig-range-sub");
+
+        if (sigConfPct) sigConfPct.textContent = `${confPct}%`;
+        if (sigConfLbl) sigConfLbl.textContent = confPct >= 75 ? "High Quantile Tightness" : confPct >= 55 ? "Moderate Agreement" : "Wide Monsoon Spread";
+        if (sigUncBadge) {
+            const level = dispersionPct <= 45 ? "Low" : dispersionPct <= 95 ? "Moderate" : "High";
+            sigUncBadge.textContent = level;
+            sigUncBadge.className = level === "High"
+                ? "px-2 py-0.5 rounded bg-[#fb7185]/15 text-[#fb7185] text-[11px] font-mono-data font-semibold"
+                : level === "Moderate"
+                    ? "px-2 py-0.5 rounded bg-accent-secondary/15 text-accent-secondary text-[11px] font-mono-data font-semibold"
+                    : "px-2 py-0.5 rounded bg-success/15 text-success text-[11px] font-mono-data font-semibold";
+        }
+        if (sigUncText) sigUncText.textContent = `±${dispersionPct}% dispersion band`;
+        if (sigPeakWeek) sigPeakWeek.textContent = `Week ${peakIdx + 1}`;
+        if (sigPeakVal) sigPeakVal.textContent = `${Math.round(p50Peak).toLocaleString("en-US")} m³/s crest projection`;
+        if (sigRangeVal) sigRangeVal.textContent = `${Math.round(p10Peak).toLocaleString("en-US")} — ${Math.round(p90Peak).toLocaleString("en-US")} m³/s`;
+        if (sigRangeSub) sigRangeSub.textContent = `P10 to P90 bounds at Week ${peakIdx + 1}`;
+    };
+
+    const matrixCache = {};
+
+    const renderNetworkMatrix = async (batchNum, activeResIdx) => {
+        const matrixBody = document.getElementById("network-matrix-body");
+        if (!matrixBody || typeof APIService === "undefined") return;
+
+        if (!matrixCache[batchNum]) {
+            matrixCache[batchNum] = await Promise.all(
+                RESERVOIR_META.map(r => APIService.getForecast(batchNum, r.idx))
+            );
+        }
+        const allForecasts = matrixCache[batchNum];
+
+        let maxRatio = 0;
+        let peakWeek = 1;
+        let elevatedCount = 0;
+        const basinMax = {};
+
+        const cellStyle = (ratio) => {
+            if (ratio >= 1.30) return { bg: "#ea580c", cls: "text-white font-bold", label: "HIGH SURGE" };
+            if (ratio >= 1.10) return { bg: "#d97706", cls: "text-amber-100 font-medium", label: "ELEVATED" };
+            if (ratio >= 0.90) return { bg: "#1e293b", cls: "text-slate-300 font-medium", label: "NORMAL" };
+            return { bg: "#312e81", cls: "text-indigo-200 font-medium", label: "BELOW NORMAL" };
+        };
+
+        matrixBody.innerHTML = "";
+        const tooltip = document.getElementById("mat-tooltip");
+
+        RESERVOIR_META.forEach((r, idx) => {
+            const fc = allForecasts[idx];
+            const p50 = (fc && Array.isArray(fc.p50) ? fc.p50 : Array(12).fill(0)).slice(0, 12).map(Number);
+            const meanVal = p50.reduce((a, b) => a + b, 0) / Math.max(1, p50.length);
+            const baseline = Math.max(meanVal, 25);
+
+            const isActive = r.idx === activeResIdx;
+            const tr = document.createElement("tr");
+            tr.className = isActive
+                ? "group bg-surface-container-high/50 transition-colors"
+                : "group hover:bg-surface-container-high/60 transition-colors";
+
+            const nameTd = document.createElement("td");
+            nameTd.className = isActive
+                ? "py-2.5 pr-4 text-left font-semibold text-accent flex items-center gap-2"
+                : "py-2.5 pr-4 text-left font-medium text-[13px] text-on-surface";
+            nameTd.innerHTML = isActive
+                ? `<span class="w-1.5 h-1.5 rounded-full bg-accent"></span><span>${r.name}</span>`
+                : r.name;
+            tr.appendChild(nameTd);
+
+            let resPeakRatio = 0;
+            p50.forEach((val, wIdx) => {
+                const ratio = val / baseline;
+                if (ratio > resPeakRatio) resPeakRatio = ratio;
+                if (ratio > maxRatio) {
+                    maxRatio = ratio;
+                    peakWeek = wIdx + 1;
+                }
+                if (!basinMax[r.basin] || ratio > basinMax[r.basin]) {
+                    basinMax[r.basin] = ratio;
+                }
+
+                const st = cellStyle(ratio);
+                const isHighlightCell = isActive && ratio === Math.max(...p50.map(v => v / baseline));
+                const td = document.createElement("td");
+                td.className = "p-1.5";
+                const div = document.createElement("div");
+                div.className = `h-10 rounded flex items-center justify-center text-[12px] cursor-pointer transition-transform hover:scale-105 ${st.cls} ${isHighlightCell ? "ring-2 ring-accent shadow-[0_0_12px_rgba(77,208,225,0.45)]" : ""}`;
+                div.style.backgroundColor = st.bg;
+                div.textContent = ratio.toFixed(2);
+
+                div.addEventListener("mouseenter", () => {
+                    if (!tooltip) return;
+                    const devPct = Math.round((ratio - 1) * 100);
+                    document.getElementById("mat-tt-title").textContent = `${r.name} · Week ${wIdx + 1}`;
+                    document.getElementById("mat-tt-badge").textContent = st.label;
+                    document.getElementById("mat-tt-fc").textContent = `${Math.round(val).toLocaleString("en-US")} m³/s`;
+                    document.getElementById("mat-tt-base").textContent = `${Math.round(baseline).toLocaleString("en-US")} m³/s`;
+                    document.getElementById("mat-tt-dev").textContent = `${devPct >= 0 ? "+" : ""}${devPct}%`;
+                    document.getElementById("mat-tt-cond").textContent = st.label === "HIGH SURGE" ? "High Surge Inflow" : st.label === "ELEVATED" ? "Elevated Inflow" : st.label === "NORMAL" ? "Near Seasonal Mean" : "Below Mean";
+                    tooltip.classList.remove("hidden");
+                });
+                div.addEventListener("mouseleave", () => {
+                    if (tooltip) tooltip.classList.add("hidden");
+                });
+
+                td.appendChild(div);
+                tr.appendChild(td);
+            });
+
+            if (resPeakRatio >= 1.10) elevatedCount++;
+            matrixBody.appendChild(tr);
         });
+
+        // Update 4 top matrix summary pills + dynamic peak column header
+        const headerRow = document.getElementById("matrix-header-row");
+        if (headerRow) {
+            const ths = headerRow.querySelectorAll("th");
+            for (let w = 1; w <= 12; w++) {
+                if (!ths[w]) continue;
+                ths[w].textContent = `+${w}w`;
+                ths[w].className = w === peakWeek
+                    ? "py-3 px-1.5 text-center font-semibold text-amber-400 text-[12px]"
+                    : "py-3 px-1.5 text-center font-medium text-[12px]";
+            }
+        }
+        const strongestBasin = Object.entries(basinMax).sort((a, b) => b[1] - a[1])[0]?.[0] || "Krishna Basin";
+        const actEl = document.getElementById("mat-activity");
+        const pwEl = document.getElementById("mat-peak-week");
+        const elvEl = document.getElementById("mat-elevated-count");
+        const sbEl = document.getElementById("mat-strongest-basin");
+        const sigEl = document.getElementById("mat-signal-text");
+
+        if (actEl) actEl.textContent = maxRatio >= 1.30 ? "High Surge" : elevatedCount >= 3 ? "Elevated" : "Normal";
+        if (pwEl) pwEl.textContent = `Week ${peakWeek}`;
+        if (elvEl) elvEl.textContent = `${elevatedCount} / 10`;
+        if (sbEl) sbEl.textContent = strongestBasin;
+        if (sigEl) {
+            sigEl.textContent = `Window W-${String(batchNum).padStart(2, "0")}: ${elevatedCount}/10 reservoirs show elevated inflows (≥1.10× mean), peaking around Week ${peakWeek} with strongest relative signal in the ${strongestBasin}.`;
+        }
+    };
+
+    const loadForecast = async () => {
+        if (!resSelect || !batchSelect || typeof APIService === "undefined") return;
+        const parsedRes = parseInt(resSelect.value, 10);
+        const resIdx = Number.isNaN(parsedRes) ? 1 : parsedRes;
+        const parsedBatch = parseInt(batchSelect.value, 10);
+        const batchNum = Number.isNaN(parsedBatch) ? 18 : parsedBatch;
+
+        const meta = RESERVOIR_META.find(r => r.idx === resIdx) || RESERVOIR_META[1];
+        if (titleEl) titleEl.textContent = `${meta.name} · ${meta.basin} · W-${String(batchNum).padStart(2, "0")}`;
+
+        const ogContent = runBtn ? runBtn.innerHTML : "";
+        if (runBtn) {
+            runBtn.innerHTML = '<span>SYNCING...</span><span class="material-symbols-outlined text-[18px] animate-spin">sync</span>';
+        }
+
+        const [data] = await Promise.all([
+            APIService.getForecast(batchNum, resIdx),
+            renderNetworkMatrix(batchNum, resIdx)
+        ]);
+        if (data && data.weeks) {
+            currentData = data;
+            drawChart(currentData, currentWeeks);
+        }
+
+        if (runBtn) {
+            setTimeout(() => { runBtn.innerHTML = ogContent; }, 350);
+        }
     };
 
     if (decBtn && incBtn && weeksDisplay) {
-        let currentWeeks = parseInt(weeksDisplay.textContent) || 6;
-        
         const updateDisplay = () => {
             weeksDisplay.textContent = currentWeeks + " Week" + (currentWeeks !== 1 ? "s" : "");
             if (currentData) drawChart(currentData, currentWeeks);
         };
-        
-        decBtn.addEventListener("click", () => {
-            if (currentWeeks > 1) {
-                currentWeeks--;
-                updateDisplay();
-            }
-        });
-        
-        incBtn.addEventListener("click", () => {
-            if (currentWeeks < 12) {
-                currentWeeks++;
-                updateDisplay();
-            }
-        });
+        decBtn.addEventListener("click", () => { if (currentWeeks > 1) { currentWeeks--; updateDisplay(); } });
+        incBtn.addEventListener("click", () => { if (currentWeeks < 12) { currentWeeks++; updateDisplay(); } });
     }
 
-    // 2. RUN FORECAST Logic
-    const runBtn = document.getElementById("btn-run-forecast");
-    const resSelect = document.getElementById("res-select");
-    const batchSelect = document.getElementById("batch-select");
-    const title = document.getElementById("res-title-display");
+    runBtn?.addEventListener("click", loadForecast);
 
-    if (runBtn && typeof APIService !== 'undefined') {
-        runBtn.addEventListener("click", async () => {
-            const ogContent = runBtn.innerHTML;
-            runBtn.innerHTML = '<span>SYNCING...</span><span class="material-symbols-outlined text-[18px] animate-spin">sync</span>';
-            
-            const resIdx = parseInt(resSelect.value) || 1;
-            const resName = resSelect.options[resSelect.selectedIndex].text;
-            const batchNum = parseInt(batchSelect.value) || 13;
-            
-            if (title) title.textContent = `${resName} · Krishna Basin`;
-            
-            const data = await APIService.getForecast(batchNum, resIdx);
-            
-            if (data && data.weeks) {
-                currentData = data;
-                let currentWeeks = parseInt(weeksDisplay.textContent) || 6;
-                drawChart(currentData, currentWeeks);
-            }
-            
-            setTimeout(() => {
-                runBtn.innerHTML = ogContent;
-            }, 500);
-        });
-    }
+    // Auto-load initial forecast on page open; subsequent dropdown changes wait for RUN FORECAST
+    loadForecast();
 });
 </script>
 
@@ -1023,7 +1247,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         
         document.querySelectorAll('a').forEach(link => {
-            if (link.getAttribute('href') && (link.getAttribute('href').endsWith('.html') || link.getAttribute('href').endsWith('.txt'))) {
+            const href = link.getAttribute('href');
+            if (href && (href.includes('.html') || href.includes('.txt'))) {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
                     const target = link.getAttribute('href');
